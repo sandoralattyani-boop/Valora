@@ -1,4 +1,4 @@
-VALORA v0.9.5 — Essential / Signature / Reserve
+VALORA v0.9.6.3 — Essential / Signature / Reserve
 
 GitHub Pages: extract the ZIP and upload all six application files to the same repository folder where index.html is hosted. Do not upload only the HTML. README is optional. Commit, then open the HTTPS Pages site and reload.
 
@@ -50,3 +50,12 @@ Refinement design: semantic navigation motifs, spending overview and category br
 0.9.6.1 — Annual perspective and contextual guidance. Home is an annual dashboard in all modes; Essential hides redundant ranking, shows savings trend, monthly cash flow, annual spending distribution and goal progress. Monthly view has a plan-versus-actual comparison and optional liquidity forecast; paydays are configured under Settings > income, including month exceptions. Actual receipt dating stays in Monthly finances. Expenses calendar displays events but no income / liquidity editors. All guides are compact, replayable and placed directly below page headings. No state schema or storage keys changed. Existing forecast assumptions and live PWA / push limitations remain.
 
 0.9.6.2 — Guided scenarios and localization. Restores month-specific income estimates in Essential, adds eight editable life scenario templates, visual guided tours with contextual highlights, and fixes asynchronous reminder messages. Notification service is not deployed; GitHub Pages supports calendar export only. Existing records and storage keys preserved.
+
+0.9.6.3 — Sidebar refinement and transaction safety
+- Desktop sidebar: original icon only, motto only at the bottom, with compact sizing and independently scrollable menu on short screens. Mobile header unchanged.
+- Transaction writes: on a failed local storage write, restore the previous transaction records rather than leaving an uncommitted mutation in memory. Keep the transaction form and its entered values available for retry.
+- Browser smoke checks used Chromium with simulated local storage because normal local navigation was blocked by the test environment. Real device, installed PWA/cache update, live push and exhaustive financial calculation testing remain outstanding. No data migration or financial storage key changes.
+
+0.9.6.4 — Brand signature. Desktop sidebar initial V icon followed by lowercase alora, updated motto in sidebar, footer and welcome branding; footer version and offline cache updated. Mobile header and financial data schema unchanged.
+
+0.9.6.5 — Restores the logo-only desktop sidebar header from 0.9.6.3. Retains the final slogan from 0.9.6.4. No financial logic or storage changes.
