@@ -1,6 +1,6 @@
 const ROOT=new URL('./',self.location.href).href;
 const PREFIX='valora-shell-'+ROOT+'-';
-const CACHE=PREFIX+'v0.8.10';
+const CACHE=PREFIX+'v0.9.5';
 const FILES=['./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon-maskable.png'].map(x=>new URL(x,ROOT).href);
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES))));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith(PREFIX)&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
@@ -9,3 +9,6 @@ if(e.request.mode==='navigate'){if(![new URL(ROOT).pathname,new URL('index.html'
 if(FILES.includes(u.href))e.respondWith((async()=>{const hit=await caches.match(e.request);return hit||fetch(e.request);})());});
 
 self.addEventListener('message',e=>{if(e.data?.type==='VALORA_SKIP_WAITING')e.waitUntil(self.skipWaiting());});
+
+self.addEventListener('push',e=>{let p={};try{p=e.data?.json()||{}}catch{}const target=['monthly','quarterly','annual','bill','test'].includes(p.target)?p.target:'monthly',period=/^20\d\d-\d\d(?:-\d\d)?$/.test(p.period||'')?p.period:'';e.waitUntil(self.registration.showNotification(String(p.title||'VALORA').slice(0,120),{body:String(p.body||'').slice(0,240),icon:new URL('icon-192.png',ROOT).href,badge:new URL('icon-192.png',ROOT).href,tag:String(p.tag||'valora-reminder').slice(0,90),data:{target,period}}));});
+self.addEventListener('notificationclick',e=>{e.notification.close();const d=e.notification.data||{},u=new URL(ROOT),target=['monthly','quarterly','annual','bill','test'].includes(d.target)?d.target:'monthly';if(target!=='test'){u.searchParams.set('reminder',target);if(/^20\d\d-\d\d(?:-\d\d)?$/.test(d.period||''))u.searchParams.set('period',d.period);}e.waitUntil((async()=>{const clients=await self.clients.matchAll({type:'window',includeUncontrolled:true}),client=clients.find(c=>{const p=new URL(c.url);return p.origin===u.origin&&[new URL(ROOT).pathname,new URL('index.html',ROOT).pathname].includes(p.pathname)});if(client){await client.focus();if(target!=='test')client.postMessage({type:'VALORA_REMINDER_OPEN',target,period:d.period||''});}else await self.clients.openWindow(u.href);})());});
