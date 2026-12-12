@@ -1,6 +1,6 @@
 const ROOT=new URL('./',self.location.href).href;
 const PREFIX='valora-shell-'+ROOT+'-';
-const CACHE=PREFIX+'v0.9.7-beta';
+const CACHE=PREFIX+'v0.9.9-pockets-alpha';
 const FILES=['./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon-maskable.png'].map(x=>new URL(x,ROOT).href);
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES))));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith(PREFIX)&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
