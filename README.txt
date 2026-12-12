@@ -1,4 +1,4 @@
-VALORA 0.9.8 béta | Személyes próba
+VALORA v0.9.9-methodology-alpha | Személyes próba
 
 Windows alatt csomagold ki a teljes ZIP-et egy állandó mappába. Nyisd meg az index.html fájlt Edge vagy Chrome böngészővel, normál ablakban. Mindig ugyanarról az útvonalról, ugyanabban a böngészőprofilban használd. A fájlból futó változat helyi tárolása böngészőfüggő. Telepítéshez és offline gyorsítótárazáshoz a teljes csomagot saját HTTPS-címről kell megnyitni.
 
@@ -42,3 +42,5 @@ v0.9.9-alpha: see RELEASE_SCOPE.md and TEST-RESULTS.txt. The original v0.9.8 bac
 v0.9.9-impact-alpha: open Monthly or Overview > Reflection > Monthly. Select an open month to lock its Impact reference (optional); select a past month and confirm actuals to close. In Give the rest a purpose, enter actual free cash and destination amounts, preview the effect, then confirm only real allocations. Review and close the month again to see confirmed Impact. Quarterly/Annual show signed cumulative variance and verified allocations. See RELEASE_SCOPE.md.
 
 v0.9.9-pockets-alpha: complete Settings, select the current personal month, record received income and make a monthly plan. Open Money System on Overview or Monthly, expand pocket details and compare against actual bank balances before any manual transfer. Use the existing savings and wish confirmation workflows only once. The figures are not a live bank balance. No automatic transfers. See RELEASE_SCOPE.md.
+
+Investment Foundations: Signature nézet → Savings overview (Megtakarítási áttekintés) → VALORA Investment Foundations. A hét lecke opcionális, a helyes válasz után külön gombbal zárható le. A tanulási haladás ezen az eszközön marad; a pénzügyi JSON-mentés nem tartalmazza. A példák ismeretterjesztők, nem befektetési tanácsok.
