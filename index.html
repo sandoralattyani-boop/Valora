@@ -1,5 +1,76 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#ffffff"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="VALORA"><meta name="description" content="VALORA — Personal wealth management"><title>VALORA — Financial overview</title><style>
+<html lang="en"><head><meta charset="utf-8"><script>/*ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+---
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+*/
+(()=>{
+const icons={"shield": "\n  <path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\" />\n", "chart-column": "\n  <path d=\"M3 3v16a2 2 0 0 0 2 2h16\" />\n  <path d=\"M18 17V9\" />\n  <path d=\"M13 17V5\" />\n  <path d=\"M8 17v-3\" />\n", "calculator": "\n  <rect width=\"16\" height=\"20\" x=\"4\" y=\"2\" rx=\"2\" />\n  <line x1=\"8\" x2=\"16\" y1=\"6\" y2=\"6\" />\n  <line x1=\"16\" x2=\"16\" y1=\"14\" y2=\"18\" />\n  <path d=\"M16 10h.01\" />\n  <path d=\"M12 10h.01\" />\n  <path d=\"M8 10h.01\" />\n  <path d=\"M12 14h.01\" />\n  <path d=\"M8 14h.01\" />\n  <path d=\"M12 18h.01\" />\n  <path d=\"M8 18h.01\" />\n", "sliders-horizontal": "\n  <path d=\"M10 5H3\" />\n  <path d=\"M12 19H3\" />\n  <path d=\"M14 3v4\" />\n  <path d=\"M16 17v4\" />\n  <path d=\"M21 12h-9\" />\n  <path d=\"M21 19h-5\" />\n  <path d=\"M21 5h-7\" />\n  <path d=\"M8 10v4\" />\n  <path d=\"M8 12H3\" />\n", "wallet": "\n  <path d=\"M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1\" />\n  <path d=\"M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4\" />\n", "layout-grid": "\n  <rect width=\"7\" height=\"7\" x=\"3\" y=\"3\" rx=\"1\" />\n  <rect width=\"7\" height=\"7\" x=\"14\" y=\"3\" rx=\"1\" />\n  <rect width=\"7\" height=\"7\" x=\"14\" y=\"14\" rx=\"1\" />\n  <rect width=\"7\" height=\"7\" x=\"3\" y=\"14\" rx=\"1\" />\n", "sun-moon": "\n  <path d=\"M12 2v2\" />\n  <path d=\"M14.837 16.385a6 6 0 1 1-7.223-7.222c.624-.147.97.66.715 1.248a4 4 0 0 0 5.26 5.259c.589-.255 1.396.09 1.248.715\" />\n  <path d=\"M16 12a4 4 0 0 0-4-4\" />\n  <path d=\"m19 5-1.256 1.256\" />\n  <path d=\"M20 12h2\" />\n", "database": "\n  <ellipse cx=\"12\" cy=\"5\" rx=\"9\" ry=\"3\" />\n  <path d=\"M3 5v14a9 3 0 0 0 18 0V5\" />\n  <path d=\"M3 12a9 3 0 0 0 18 0\" />\n", "circle-help": "\n  <circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <path d=\"M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5\" />\n  <path d=\"M12 17h.01\" />\n", "calendar-days": "\n  <path d=\"M8 2v3\" />\n  <path d=\"M16 2v3\" />\n  <rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\" />\n  <path d=\"M3 9h18\" />\n  <path d=\"M8 13h.01\" />\n  <path d=\"M12 13h.01\" />\n  <path d=\"M16 13h.01\" />\n  <path d=\"M8 17h.01\" />\n  <path d=\"M12 17h.01\" />\n  <path d=\"M16 17h.01\" />\n", "arrow-left-right": "\n  <path d=\"M8 3 4 7l4 4\" />\n  <path d=\"M4 7h16\" />\n  <path d=\"m16 21 4-4-4-4\" />\n  <path d=\"M20 17H4\" />\n", "clipboard-check": "\n  <rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\" />\n  <path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\" />\n  <path d=\"m9 14 2 2 4-4\" />\n", "layers": "\n  <path d=\"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z\" />\n  <path d=\"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12\" />\n  <path d=\"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17\" />\n", "shopping-basket": "\n  <path d=\"m15 11-1 9\" />\n  <path d=\"m19 11-4-7\" />\n  <path d=\"M2 11h20\" />\n  <path d=\"m3.5 11 1.6 7.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6l1.7-7.4\" />\n  <path d=\"M4.5 15.5h15\" />\n  <path d=\"m5 11 4-7\" />\n  <path d=\"m9 11 1 9\" />\n", "bus": "\n  <path d=\"M8 6v6\" />\n  <path d=\"M15 6v6\" />\n  <path d=\"M2 12h19.6\" />\n  <path d=\"M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2s-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3\" />\n  <circle cx=\"7\" cy=\"18\" r=\"2\" />\n  <path d=\"M9 18h5\" />\n  <circle cx=\"16\" cy=\"18\" r=\"2\" />\n", "heart-pulse": "\n  <path d=\"M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5\" />\n  <path d=\"M3.22 13H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27\" />\n", "house": "\n  <path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\" />\n  <path d=\"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\" />\n", "user": "\n  <path d=\"M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2\" />\n  <circle cx=\"12\" cy=\"7\" r=\"4\" />\n", "utensils": "\n  <path d=\"M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2\" />\n  <path d=\"M7 2v20\" />\n  <path d=\"M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2zm0 0v7\" />\n", "zap": "\n  <path d=\"M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z\" />\n", "repeat": "\n  <path d=\"m17 2 4 4-4 4\" />\n  <path d=\"M3 11v-1a4 4 0 0 1 4-4h14\" />\n  <path d=\"m7 22-4-4 4-4\" />\n  <path d=\"M21 13v1a4 4 0 0 1-4 4H3\" />\n", "plane": "\n  <path d=\"M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2\" />\n", "ellipsis": "\n  <circle cx=\"12\" cy=\"12\" r=\"1\" />\n  <circle cx=\"19\" cy=\"12\" r=\"1\" />\n  <circle cx=\"5\" cy=\"12\" r=\"1\" />\n", "check": "\n  <path d=\"M20 6 9 17l-5-5\" />\n"};
+window.vlIcon=name=>{
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+ svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');svg.classList.add('vl-icon');
+ svg.innerHTML=icons[name]||icons.layers;return svg
+};
+window.vlPlace=(panel,trigger)=>{
+ const a=trigger.getBoundingClientRect(),width=document.documentElement.clientWidth,ht=innerHeight;
+ const w=Math.min(width-24,panel.classList.contains('vl-calendar')?340:Math.max(panel.id?250:340,Math.min(460,a.width)));
+ const below=ht-a.bottom-20,above=a.top-20;
+ const up=below<Math.min(340,panel.scrollHeight)&&above>below;
+ const height=Math.min(ht-24,430,Math.max(145,up?above:below));
+ Object.assign(panel.style,{position:'fixed',margin:'0',inset:'auto',width:w+'px',maxHeight:height+'px',left:Math.max(12,Math.min(width-w-12,(width<540?(width-w)/2:panel.id?a.left:a.right-w)))+'px'});
+ panel.style.top=Math.max(12,Math.min(ht-panel.offsetHeight-12,up?a.top-panel.offsetHeight-7:a.bottom+7))+'px'
+};
+const names={safety:'shield',reports:'chart-column',method:'calculator',general:'sliders-horizontal',income:'wallet',strategy:'chart-column',categories:'layout-grid',appearance:'sun-moon',data:'database',advanced:'circle-help'};
+function decorate(root){
+ for(const b of root.querySelectorAll('.glass-focus-option,.glass-settings-link')){
+  const id=b.dataset.glassTool||b.dataset.glassSettings||'';
+  const icon=names[id]||(id.startsWith('monthly:')?['calendar-days','chart-column','wallet','arrow-left-right','clipboard-check'][+id.split(':')[1]]:id?'layers':'circle-help');
+  const dest=b.querySelector('.glass-settings-icon');
+  if(dest)dest.replaceChildren(vlIcon(icon));else b.prepend(vlIcon(icon))
+ }
+}
+window.vlDecorate=decorate;
+})();
+</script><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#ffffff"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="VALORA"><meta name="description" content="VALORA — Personal wealth management"><title>VALORA — Financial overview</title><style>
 :root{--green:#17181c;--royal:#3263ad;--green2:#24262c;--gold:#78a7ff;--gold2:#487ed5;--ivory:#ffffff;--paper:#ffffff;--espresso:#505b6c;--muted:#6d766b;--line:#e4e6ed;--font:Garamond,'EB Garamond',Georgia,serif;--ui:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}*{box-sizing:border-box}body{margin:0;background:var(--ivory);color:var(--green);font-family:var(--font);font-size:17px;font-variant-numeric:lining-nums tabular-nums}button,select{font:inherit}button,select{cursor:pointer}button:focus-visible,select:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}.shell{display:grid;grid-template-columns:242px minmax(0,1fr);min-height:100vh}.sidebar{background:var(--green);color:var(--ivory);position:sticky;top:0;height:100vh;display:flex;flex-direction:column;padding:35px 22px 26px}.brand{display:flex;gap:12px;align-items:center;margin-bottom:62px}.brand-icon{background:var(--ivory);border:1px solid #e5e9f1;color:var(--green);width:50px;height:50px;flex-shrink:0;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-direction:column;line-height:1}.brand-icon span{font-size:35px;line-height:.9}.brand-icon small{font-size:6px;letter-spacing:1.6px;color:#748198}.wordmark{font-size:23px;letter-spacing:4.3px}.brand-caption,.nav-title,.top-eyebrow,.eyebrow,.kpi-label,.status,.legend,.side-bottom span,footer,.select-wrap>span,.mobile-nav button span,.small-label,.chart-label{font-family:var(--ui);font-size:10px;letter-spacing:1.4px;font-weight:600}.brand-caption{font-size:8px;letter-spacing:1.2px;color:var(--gold);margin-top:5px}.nav-title{color:#a2adbf;margin:0 12px 14px;font-size:9px}.sidebar nav{display:grid;gap:5px}.nav-button{display:flex;align-items:center;gap:12px;border:0;border-radius:5px;background:none;color:#d4e0d7;text-align:left;padding:13px 12px;width:100%;font-size:17px}.nav-button svg{width:19px;height:19px;flex-shrink:0}.nav-button.active{background:#292d35;color:#c5ccd9;box-shadow:inset 2px 0 var(--gold)}.nav-button:hover{background:#292d35}.nav-button .soon{font-family:var(--ui);font-size:8px;color:#c5ccd9;margin-left:auto}.side-bottom{margin-top:auto;color:var(--gold)}.side-bottom p{font-size:23px;line-height:1.25;font-style:italic;margin:22px 0}.side-bottom span{font-size:8px;letter-spacing:1px;color:#c5ccd9}.rule{height:1px;background:#505b6c}main{min-width:0;padding:0 38px;max-width:1700px;width:100%;margin:auto}.topbar{height:92px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:10px}.top-eyebrow{color:#748174}.select-wrap{display:flex;align-items:center;gap:10px}.select-wrap>span{color:var(--muted);font-size:9px}select{border:1px solid #c5ccd9;background:var(--paper);color:var(--green);padding:9px 28px 9px 12px;border-radius:5px;font-size:15px}.mobile-brand,.mobile-nav{display:none}.page-head{display:flex;justify-content:space-between;align-items:end;gap:14px;padding:31px 0 23px}.eyebrow{color:#748198;font-size:10px;letter-spacing:2px;margin:0 0 8px}h1,h2,h3,p{margin:0}h1{font-size:39px;font-weight:400;line-height:1.04;letter-spacing:-.7px}h2{font-size:25px;font-weight:400;line-height:1.15}h3{font-size:21px;font-weight:400}.subtitle{font-size:17px;color:var(--muted);margin-top:8px}.status{border:1px solid var(--line);padding:8px 11px;border-radius:3px;letter-spacing:.6px;color:#748198;white-space:nowrap;font-size:9px}.hero{background:var(--green);color:var(--ivory);border:1px solid #292d35;border-radius:9px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:30px;padding:29px 30px 24px;min-height:273px;box-shadow:0 5px 16px #133e2012}.hero-left{display:flex;flex-direction:column;justify-content:center;min-width:0}.hero .eyebrow{color:var(--gold)}.hero-number{font-size:clamp(34px,4vw,55px);font-weight:400;letter-spacing:-1.6px;line-height:1.08;overflow-wrap:anywhere}.hero-desc{color:#d2ddd1;margin:8px 0 25px;font-size:16px}.progress-track{height:6px;border-radius:99px;background:#505b6c;overflow:hidden}.progress-fill{background:var(--gold);height:100%;border-radius:99px}.progress-info{display:flex;justify-content:space-between;gap:8px;color:#c5ccd9;font-size:14px;margin:10px 0 0}.hero-chart{align-self:center;min-width:0}.chart-title{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:9px}.chart-title h3{color:#c5ccd9}.legend{display:flex;flex-wrap:wrap;gap:13px;letter-spacing:0;font-size:10px;text-transform:none;font-weight:400}.legend span{display:flex;align-items:center;gap:6px}.legend i{width:18px;height:2px;background:var(--gold);display:block}.legend .target i{height:0;border-top:1px dashed #c5ccd9;background:none}.line-chart{display:block;width:100%;height:auto;overflow:visible}.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin:16px 0 22px}.kpi{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:19px 16px;min-width:0}.kpi-label{letter-spacing:.9px;color:#505b6c;font-size:9px;line-height:1.35;min-height:25px}.kpi-value{font-size:clamp(21px,2.4vw,31px);line-height:1.2;white-space:normal;overflow-wrap:anywhere}.kpi p{font-size:13px;color:var(--muted);margin-top:5px}.negative{color:#a1362c!important}.positive{color:var(--royal)!important}.section-header{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:27px 0 12px}.section-header .eyebrow{margin-bottom:5px}.section-header p{color:var(--muted);font-size:14px}.chart-grid{display:grid;grid-template-columns: minmax(0,1fr) minmax(0,1.15fr);gap:16px}.panel{background:var(--paper);border:1px solid var(--line);border-radius:8px;min-width:0;padding:24px}.panel .eyebrow{font-size:9px;letter-spacing:1.2px}.panel-sub{font-size:14px;color:var(--muted);margin-top:6px}.donut-layout{display:flex;flex-direction:column;align-items:center;gap:12px;margin:16px 0 0}.donut{width:min(235px,100%);height:auto}.donut-legend{display:grid;width:100%;gap:8px}.donut-legend .item{display:flex;align-items:center;gap:8px;font-size:15px}.swatch{width:9px;height:9px;border-radius:2px;flex-shrink:0}.donut-legend .item .name{flex:1;min-width:0;overflow-wrap:anywhere}.donut-legend strong{font-weight:500;white-space:nowrap}.bar-list{display:grid;gap:17px;margin-top:27px}.bar-row{display:grid;gap:6px}.bar-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:17px}.bar-top span:first-child{min-width:0;overflow-wrap:anywhere}.bar-value{white-space:nowrap;font-size:16px}.bar-track{height:10px;border-radius:3px;background:#eeeae0;overflow:hidden}.bar-fill{height:100%;border-radius:3px;min-width:0;transition:width .25s}.bar-footer{font-family:var(--ui);font-size:10px;letter-spacing:.4px;color:#788276;margin-top:22px}.empty-chart{min-height:170px;display:grid;place-items:center;text-align:center;color:var(--muted);font-size:16px;padding:20px}.summary-panel{margin-top:17px}.cash-chart{width:100%;height:auto;display:block;margin-top:20px}.cash-legend{color:var(--muted);margin-top:12px}.cash-legend i{height:8px;width:8px;border-radius:1px}.note{font-size:13px;color:var(--muted);padding:16px 0 0}.future-panel{margin:25px 0;max-width:800px;background:var(--paper);border:1px solid var(--line);padding:28px;border-radius:8px}.future-panel ul{padding-left:22px;line-height:1.65}.back-btn{background:var(--green);color:var(--ivory);border:0;border-radius:5px;padding:10px 18px;font-family:var(--font);font-size:17px}.future-panel h2{margin-bottom:10px}.future-panel .status{display:inline-block;margin-bottom:15px}footer{margin:26px 0 24px;color:#899083;font-size:9px;font-weight:400;letter-spacing:.7px;line-height:1.7}footer span{padding:0 6px}@media(max-width:1150px){.shell{grid-template-columns:210px minmax(0,1fr)}main{padding:0 26px}.sidebar{padding:30px 16px}.brand{gap:9px}.wordmark{font-size:21px;letter-spacing:3.4px}.brand-icon{width:46px;height:46px}.panel{padding:20px}.hero{padding:23px;gap:23px}}@media(max-width:850px){.shell{grid-template-columns:1fr}.sidebar{display:none}main{padding:0 20px 70px}.mobile-brand{display:flex;align-items:center;gap:10px}.mobile-brand .brand-icon{background:var(--ivory);width:40px;height:40px;border-radius:9px}.mobile-brand .brand-icon span{font-size:27px}.mobile-brand .brand-icon small{font-size:5px;letter-spacing:.9px}.mobile-brand .wordmark{font-size:20px;letter-spacing:3px}.top-eyebrow{display:none}.topbar{height:72px}.mobile-nav{position:fixed;bottom:0;left:0;right:0;z-index:5;display:flex;justify-content:space-around;align-items:center;gap:1px;background:var(--green);padding:9px 3px calc(9px + env(safe-area-inset-bottom));box-shadow:0 -4px 15px #003d2920}.mobile-nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;justify-content:center;border:0;background:transparent;color:#dae4d9;padding:5px 0;min-width:0}.mobile-nav button.active{color:var(--gold)}.mobile-nav svg{width:21px;height:21px}.mobile-nav button span{font-size:8px;letter-spacing:0;font-weight:400}.kpi-value{font-size:27px}.hero-number{font-size:45px}}@media(max-width:600px){main{padding:0 15px 75px}.topbar{height:66px}.select-wrap>span{display:none}select{padding:8px 14px 8px 9px;font-size:13px}.page-head{padding:24px 0 18px;align-items:start;flex-wrap:wrap}.page-head h1{font-size:33px}.page-head .subtitle{font-size:15px}.status{font-size:8px}.hero{grid-template-columns:1fr;gap:22px;padding:23px 20px 18px}.hero-number{font-size:43px}.hero-desc{margin-bottom:17px}.hero-chart{border-top:1px solid #505b6c;padding-top:16px}.chart-title{flex-wrap:wrap;gap:8px}.chart-title h3{font-size:19px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0 19px}.kpi{padding:15px 12px}.kpi-label{font-size:9px;min-height:24px}.kpi-value{font-size:25px}.kpi p{font-size:12px}.chart-grid{grid-template-columns:1fr;gap:12px}.section-header{margin-top:22px;align-items:start}.section-header p{max-width:125px;text-align:right;font-size:12px}.panel{padding:20px 17px}.donut-layout{flex-direction:column}.donut{width:210px}.bar-list{gap:15px}.summary-panel{margin-top:12px}.mobile-nav button span{font-size:8px}.cash-chart{margin-top:15px}.brand-icon{border-color:#c5ccd9}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 /* v0.2 dark dashboard — shared design system */
 body{background:#17181c;color:#ffffff;font-family:var(--ui);font-size:15px}.shell{background:#17181c}.sidebar{background:#101114;border-right:1px solid #505b6c}.wordmark,.brand-icon{font-family:var(--font)}.wordmark{color:#78a7ff}.topbar{border-color:#748198}.top-eyebrow,.select-wrap>span{color:#bfc4cf}select{background:#2c3038;color:#ffffff;border-color:#505b6c;font-family:var(--ui);font-size:13px}.page-head{align-items:center}.page-head h1{font-size:32px;font-weight:650;letter-spacing:-.7px}.page-head .eyebrow{display:none}.status{border-color:#505b6c;color:#bfc4cf;font-size:9px}.hero{background:#141519;border:1px solid #78a7ff;border-radius:17px;box-shadow:none;padding:26px}.hero-number{font-family:var(--ui);font-weight:600;letter-spacing:-1.4px}.hero .eyebrow{font-size:12px;letter-spacing:.7px;font-weight:500}.hero-desc{font-size:15px;margin-bottom:12px}.progress-track{height:6px}.progress-info{font-size:12px}.chart-title h3{font-size:14px;color:#bfc4cf}.kpi{background:#24262c;border:1px solid #748198;border-radius:12px;padding:20px}.kpi-label{font-family:var(--ui);font-size:14px;font-weight:400;letter-spacing:0;color:#e0e6dc;min-height:0;margin-bottom:8px}.kpi-value{color:#fff;font-size:clamp(23px,2.4vw,32px);font-weight:600;letter-spacing:-.5px}.kpi p{color:#c5ccd9;font-size:11px}.section-header h2{color:#ffffff;font-size:21px;font-weight:600}.section-header p,.note,footer{color:#c5ccd9}.section-header .eyebrow{color:#78a7ff}.panel,.future-panel{background:#ffffff;color:#17181c;border:0;border-radius:17px}.panel h2{font-size:22px;font-weight:650;letter-spacing:-.4px}.panel .eyebrow{display:none}.panel-sub{font-size:13px}.donut-layout{flex-direction:row;align-items:center;gap:14px}.donut{width:45%;flex-shrink:0}.donut-legend{min-width:0}.donut-legend .item{font-size:12px;gap:6px}.swatch{border-radius:50%}.bar-top{font-size:14px}.bar-value{font-size:14px}.bar-track{height:9px}.mobile-nav{background:#141519;border-top:1px solid #505b6c}.mobile-nav button.active{background:#292d35;border-radius:11px}.negative{color:#ffb6ac!important}.future-panel .status{color:#505b6c}.mobile-brand .wordmark{font-family:var(--font)}
@@ -887,8 +958,16 @@ for(const entry of entries){const p=h('section','glass-focus-panel'),top=h('div'
 if(essential&&help){const helpMore=h('button','glass-focus-option');helpMore.type='button';helpMore.textContent=t('Learning resources','További tanulási anyagok','Weitere Lerninhalte');helpMore.onclick=()=>show('help',true);menu.append(helpMore);}if(essential&&active==='monthly'){const reviewEntry=entries.find(x=>x.nodes.some(n=>n.querySelector('.reflection-panel')));if(reviewEntry){const reviewBtn=h('button','glass-focus-trigger');reviewBtn.type='button';reviewBtn.textContent=t('Monthly review','Havi zárás','Monatsabschluss');reviewBtn.onclick=()=>show(reviewEntry.id,true);bar.prepend(reviewBtn);}}
 if(essential&&active==='goals'){const life=h('button','glass-focus-option');life.type='button';life.dataset.id='life';life.textContent=t('Life simulator','Életút-szimulátor','Lebensplanung');menu.append(life)}if(essential&&active==='life'){const back=h('button','glass-focus-trigger');back.type='button';back.dataset.id='goals';back.textContent=t('← Savings & goals','← Megtakarításaim','← Sparziele');bar.prepend(back)}api.closePanel=()=>{if(lastPanel)show(lastPanel);closeMenu();};if(lastPanel){const saved=lastPanel;lastPanel='';show(saved)}
 if(guideBtn)guideBtn.onclick=()=>{if(essential&&guide){if(document.querySelector('.discover-tour')){ValoraDiscover.close();api.closePanel?.();guideBtn.setAttribute('aria-expanded','false');return;}if(lastPanel)show(lastPanel);const b=guide.querySelector('[data-discover=toggle]');if(b?.getAttribute('aria-expanded')==='false')b.click();guide.querySelector('[data-discover=tour]')?.click();guideBtn.setAttribute('aria-expanded',String(!!document.querySelector('.discover-tour')));}else{show('help',true);if(lastPanel==='help'&&guide?.querySelector('[data-discover=toggle]')?.getAttribute('aria-expanded')==='false')guide.querySelector('[data-discover=toggle]').click();}};
-trigger.onclick=()=>{menu.hidden=!menu.hidden;trigger.setAttribute('aria-expanded',String(!menu.hidden));if(!menu.hidden)menu.querySelector('button')?.focus()};
-const outside=e=>{if(!menuWrap.contains(e.target)&&!e.target.closest?.('.discover-tour'))closeMenu()},esc=e=>{if(e.key==='Escape'){if(!menu.hidden){closeMenu();trigger.focus()}else if(lastPanel){show(lastPanel);(guideBtn||trigger).focus()}}},review=e=>{if(e.target.closest?.('[data-ov2-review]')&&lastPanel!=='reports')show('reports')};document.addEventListener('click',outside);document.addEventListener('keydown',esc);root.addEventListener('click',review,true);dispose=()=>{document.removeEventListener('click',outside);document.removeEventListener('keydown',esc);root.removeEventListener('click',review,true)};
+vlDecorate(menu);
+function positionTools(){if(!menu.hidden)vlPlace(menu,trigger)}
+menu.addEventListener('keydown',e=>{
+ const items=[...menu.querySelectorAll('button')],i=items.indexOf(e.target);
+ if(['ArrowDown','ArrowUp','Home','End'].includes(e.key)){e.preventDefault();items[e.key==='Home'?0:e.key==='End'?items.length-1:(i+items.length+(e.key==='ArrowDown'?1:-1))]?.focus()}
+});
+window.addEventListener('resize',positionTools);
+window.addEventListener('scroll',positionTools);
+trigger.onclick=()=>{menu.hidden=!menu.hidden;trigger.setAttribute('aria-expanded',String(!menu.hidden));if(!menu.hidden){positionTools();menu.querySelector('button')?.focus({preventScroll:true})}};
+const outside=e=>{if(!menuWrap.contains(e.target)&&!e.target.closest?.('.discover-tour'))closeMenu()},esc=e=>{if(e.key==='Escape'){if(!menu.hidden){closeMenu();trigger.focus()}else if(lastPanel){show(lastPanel);(guideBtn||trigger).focus()}}},review=e=>{if(e.target.closest?.('[data-ov2-review]')&&lastPanel!=='reports')show('reports')};document.addEventListener('click',outside);document.addEventListener('keydown',esc);root.addEventListener('click',review,true);dispose=()=>{window.removeEventListener('resize',positionTools);window.removeEventListener('scroll',positionTools);document.removeEventListener('click',outside);document.removeEventListener('keydown',esc);root.removeEventListener('click',review,true)};
 for(const n of root.querySelectorAll('.glass-month-secondary,.glass-page-sections'))if(!n.children.length)n.remove();
 // Keep the actual first-steps progress as a small entry point, not a second tutorial.
 if(essential&&active==='overview'&&journey){const badge=h('span','glass-guide-progress'),progress=journey.querySelector('.m-track i');const label=journey.querySelector('.m-card-head')?.nextElementSibling?.textContent||'';badge.textContent=t('Getting started','Első lépések','Erste Schritte');guideBtn?.append(badge);}
@@ -909,7 +988,7 @@ const general=panels[0];const appearance=h('section','set-panel');if(theme){appe
 const advanced=h('div','glass-settings-stack');[experience,quick,reopen,help,...root.querySelectorAll(':scope > .vp-card,:scope > .intel-panel,:scope > .m-card:not(.experience-settings)')].filter(Boolean).forEach(n=>advanced.append(n));
 const risk=panels[1].querySelector('[data-cf-form="safety"]')?.closest('section');const safety=h('section','set-panel');if(risk)safety.append(risk);const safetyPlan=panels[1].querySelector('.glass-safety-settings');if(safetyPlan){safetyPlan.querySelector('[data-glass-settings-target=safety]')?.remove();safety.append(safetyPlan)}const defs=[['general','◉',t('General','Általános','Allgemein'),t('Year, currency, language','Év, pénznem, nyelv','Jahr, Währung, Sprache'),general],['income','↗',t('Income','Jövedelem','Einkommen'),t('Income profile and timing','Jövedelmi profil és időzítés','Einkommensprofil und Zeitplanung'),panels[1]],['strategy','◔',t('Strategy','Stratégia','Strategie'),t('Budgeting and saving rules','Költségvetési és megtakarítási szabályok','Budget- und Sparregeln'),panels[2]],['categories','▦',t('Categories','Kategóriák','Kategorien'),t('Spending and income categories','Kiadási és bevételi kategóriák','Ausgaben- und Einkommenskategorien'),panels[3]],...(risk?[['safety','◇',t('Financial safety','Pénzügyi biztonság','Finanzielle Sicherheit'),t('Emergency savings and household risk','Vésztartalék és háztartási kockázat','Notreserve und Haushaltsrisiko'),safety]]:[]),['appearance','◐',t('Appearance','Megjelenés','Darstellung'),t('Light, dark and installation','Világos, sötét és telepítés','Hell, dunkel und Installation'),appearance],['data','⇅',t('Data & backup','Adatok és mentés','Daten und Sicherung'),t('Import, export and privacy','Importálás, exportálás és adatvédelem','Import, Export und Datenschutz'),panels[4]],['advanced','⚙',t('Experience & help','Élmény és segítség','Erlebnis und Hilfe'),t('Experience mode and setup guide','Felhasználói szint és beállítási útmutató','Erlebnismodus und Einrichtungsassistent'),advanced]];
 const shell=h('div','glass-settings-shell'),nav=h('nav','glass-settings-nav'),content=h('div','glass-settings-content');nav.setAttribute('aria-label',t('Settings sections','Beállítási kategóriák','Einstellungskategorien'));shell.append(nav,content);base.before(shell);
-const entries=[];for(const [id,icon,label,desc,node] of defs){const btn=h('button','glass-settings-link'),ic=h('span','glass-settings-icon'),copy=h('span','glass-settings-copy'),strong=h('strong'),small=h('small'),arrow=h('span','glass-settings-chevron');btn.type='button';btn.dataset.glassSettings=id;btn.dataset.i18nIgnore='';ic.textContent=icon;ic.setAttribute('aria-hidden','true');strong.textContent=label;small.textContent=desc;arrow.textContent='›';arrow.setAttribute('aria-hidden','true');copy.append(strong,small);btn.append(ic,copy,arrow);nav.append(btn);const d=h('details','glass-settings-pane'),sum=h('summary','glass-settings-mobile-title'),body=h('div','glass-settings-pane-body');sum.dataset.i18nIgnore='';sum.textContent=label;body.append(node);d.append(sum,body);content.append(d);d.dataset.glassSettingsPane=id;entries.push({id,btn,d});btn.addEventListener('click',()=>{selected=id;apply();if(desktop.matches)shell.scrollIntoView({block:'nearest'});});sum.addEventListener('click',()=>{if(!desktop.matches){if(d.open)mobileOpen.delete(id);else {mobileOpen.add(id);selected=id}}});}
+const entries=[];for(const [id,icon,label,desc,node] of defs){const btn=h('button','glass-settings-link'),ic=h('span','glass-settings-icon'),copy=h('span','glass-settings-copy'),strong=h('strong'),small=h('small'),arrow=h('span','glass-settings-chevron');btn.type='button';btn.dataset.glassSettings=id;btn.dataset.i18nIgnore='';ic.textContent=icon;ic.setAttribute('aria-hidden','true');strong.textContent=label;small.textContent=desc;arrow.textContent='›';arrow.setAttribute('aria-hidden','true');copy.append(strong,small);btn.append(ic,copy,arrow);nav.append(btn);vlDecorate(btn.parentNode);const d=h('details','glass-settings-pane'),sum=h('summary','glass-settings-mobile-title'),body=h('div','glass-settings-pane-body');sum.dataset.i18nIgnore='';sum.textContent=label;body.append(node);d.append(sum,body);content.append(d);d.dataset.glassSettingsPane=id;entries.push({id,btn,d});btn.addEventListener('click',()=>{selected=id;apply();if(desktop.matches)shell.scrollIntoView({block:'nearest'});});sum.addEventListener('click',()=>{if(!desktop.matches){if(d.open)mobileOpen.delete(id);else {mobileOpen.add(id);selected=id}}});}
 base.remove();root.querySelector('.set-intro')?.remove();
 if(window.ValoraGlassFocus?.settingsTarget){selected=window.ValoraGlassFocus.settingsTarget;mobileOpen.add(selected);window.ValoraGlassFocus.settingsTarget=null;}function apply(){for(const {id,btn,d} of entries){btn.setAttribute('aria-current',id===selected?'page':'false');d.open=desktop.matches?id===selected:mobileOpen.has(id);d.hidden=desktop.matches&&id!==selected}}
 apply();window.addEventListener('resize',()=>{if(shell.isConnected)apply()},{signal:(()=>{const c=new AbortController();const o=new MutationObserver(()=>{if(!shell.isConnected){c.abort();o.disconnect()}});o.observe(root,{childList:true});return c.signal})()});
@@ -941,13 +1020,112 @@ section(detailRoot,tr('Money system & bank pockets','Pénzelosztás és banki zs
 section(detailRoot,tr('Savings history & internal transfers','Megtakarítási előzmények és átvezetések','Sparhistorie und Umbuchungen'),[q('#m-wealth'),old]);
 const remaining=[...root.children].filter(n=>![head,ctx,metrics,heading,entry,exp,detailRoot].includes(n)&&!n.matches('.note,#m-save-status')&&!n.hidden);section(detailRoot,tr('Review, guidance & insights','Havi zárás, útmutató és elemzések','Monatsabschluss, Anleitung und Analysen'),remaining);
 }
-const mq=matchMedia('(min-width:851px)');let pop=null,source=null,chosen=0;
-function close(focus=false){if(!pop)return;const old=source;pop.remove();pop=null;source=null;old?.removeAttribute('aria-expanded');if(focus&&old?.isConnected)old.focus()}
-function open(select){close();if(select.disabled||select.multiple||select.size>1||!select.options.length)return;source=select;pop=h('div','glass-popover');pop.setAttribute('role','listbox');pop.setAttribute('aria-label',select.getAttribute('aria-label')||select.labels?.[0]?.textContent?.trim()||'Options');const b=select.getBoundingClientRect();pop.style.minWidth=Math.min(Math.max(180,b.width),innerWidth-24)+'px';pop.style.maxWidth=Math.min(440,innerWidth-24)+'px';pop.style.left=Math.max(12,Math.min(b.left,innerWidth-Math.min(Math.max(180,b.width),innerWidth-24)-12))+'px';pop.style.top=Math.min(b.bottom+6,innerHeight-100)+'px';select.setAttribute('aria-expanded','true');chosen=select.selectedIndex;[...select.options].forEach((opt,i)=>{const el=h('button','');el.type='button';el.setAttribute('role','option');el.setAttribute('aria-selected',String(i===chosen));el.disabled=opt.disabled||opt.parentElement?.disabled===true;const label=h('span','');label.textContent=opt.textContent;el.append(label);if(i===chosen){const mark=h('span','');mark.textContent='✓';el.append(mark)}el.addEventListener('click',()=>{const target=source;close(true);if(!target?.isConnected)return;if(target.selectedIndex!==i){target.selectedIndex=i;target.dispatchEvent(new Event('input',{bubbles:true}));target.dispatchEvent(new Event('change',{bubbles:true}));}});pop.append(el)});document.body.append(pop);const r=pop.getBoundingClientRect();if(r.bottom>innerHeight-12)pop.style.top=Math.max(12,b.top-r.height-6)+'px';pop.children[chosen]?.focus();pop.children[chosen]?.scrollIntoView({block:'nearest'});}
-document.addEventListener('mousedown',e=>{const target=e.target.closest?.('select');if(!mq.matches||e.sourceCapabilities?.firesTouchEvents||e.button!==0||!target||target.disabled||target.multiple||target.size>1)return;e.preventDefault();if(source===target)close(true);else open(target)},true);
-document.addEventListener('click',e=>{if(pop&&!pop.contains(e.target)&&e.target!==source)close()},true);
-document.addEventListener('keydown',e=>{if(!pop)return;if(e.key==='Escape'||e.key==='Tab'){close(true);if(e.key==='Escape')e.preventDefault();return}if(e.key==='ArrowDown'||e.key==='ArrowUp'||e.key==='Home'||e.key==='End'){e.preventDefault();const items=[...pop.querySelectorAll('button:not(:disabled)')];let i=items.indexOf(document.activeElement);i=e.key==='Home'?0:e.key==='End'?items.length-1:Math.max(0,Math.min(items.length-1,i+(e.key==='ArrowDown'?1:-1)));items[i]?.focus()}});
-window.addEventListener('resize',()=>close());window.addEventListener('scroll',e=>{if(pop&&!pop.contains(e.target))close()},true);document.addEventListener('change',()=>{if(pop&&!source?.isConnected)close()},true);
+let pop=null,source=null,chosen=0,term='',stamp=0;
+function close(focus=false){
+ if(!pop)return;
+ const old=source;pop.remove();pop=source=null;term='';
+ old?.removeAttribute('aria-expanded');old?.removeAttribute('aria-controls');
+ if(focus&&old?.isConnected)old.focus({preventScroll:true})
+}
+const eligible=t=>t?.matches?.('select:not(:disabled):not([multiple])')&&t.size<=1&&t.options.length;
+function open(select){
+ close();if(!eligible(select))return;
+ source=select;pop=h('div','glass-popover');pop.id='vl-choices';pop.dataset.i18nIgnore='';
+ pop.setAttribute('role','listbox');pop.setAttribute('aria-label',select.getAttribute('aria-label')||select.labels?.[0]?.firstChild?.textContent?.trim()||select.name||'VALORA');
+ select.setAttribute('aria-expanded','true');select.setAttribute('aria-controls',pop.id);
+ chosen=select.selectedIndex;
+ let group;
+ for(const opt of select.options){
+  if(opt.hidden||opt.parentElement.hidden)continue;
+  if(opt.parentElement.tagName==='OPTGROUP'&&group!==opt.parentElement){
+   group=opt.parentElement;const title=h('div','vl-group');title.textContent=group.label;pop.append(title)
+  }
+  const i=opt.index,el=h('button','');el.type='button';el.tabIndex=-1;
+  el.setAttribute('role','option');el.setAttribute('aria-selected',String(i===chosen));el.disabled=opt.matches(':disabled');
+  const label=h('span','');label.textContent=opt.label||'—';
+  const icon=({food:'shopping-basket',transport:'bus',health:'heart-pulse',housing:'house',personal:'user',leisure:'utensils',utilities:'zap',insurance:'shield',subscriptions:'repeat',travel:'plane',other:'ellipsis'})[opt.value];
+  if(typeof icon==='string')el.append(window.vlIcon(icon));
+  el.append(label);if(i===chosen)el.append(window.vlIcon('check'));
+  el.onclick=()=>{const t=source;close(true);if(!t?.isConnected||t.selectedIndex===i)return;
+    t.selectedIndex=i;t.dispatchEvent(new Event('input',{bubbles:true}));t.dispatchEvent(new Event('change',{bubbles:true}))};
+  pop.append(el)
+ }
+ document.body.append(pop);window.vlPlace(pop,select);
+ const first=pop.querySelector('[aria-selected=true]:enabled')||pop.querySelector('button:enabled');
+ if(!first){close(true);return}
+ first.focus({preventScroll:true});pop.scrollTop=first.offsetTop-(pop.clientHeight-first.offsetHeight)/2
+}
+function toggle(t){source===t?close(true):open(t)}
+let touch;
+document.addEventListener('pointerdown',e=>{
+ if(pop&&!pop.contains(e.target)&&e.target!==source)close();
+ const t=e.target.closest?.('select');touch=null;
+ if(e.button||!eligible(t))return;
+ if(e.pointerType==='touch'){touch=[t,e.clientX,e.clientY];return}
+ e.preventDefault();toggle(t)
+},true);
+document.addEventListener('pointercancel',()=>touch=null,true);
+document.addEventListener('touchend',e=>{
+ if(!touch)return;const [t,x,y]=touch;touch=null;const a=e.changedTouches[0];
+ if(e.cancelable&&Math.hypot(a.clientX-x,a.clientY-y)<10){e.preventDefault();toggle(t)}
+},{capture:true,passive:false});
+document.addEventListener('mousedown',e=>{if(eligible(e.target)&&!e.button)e.preventDefault()},true);
+document.addEventListener('click',e=>{if(eligible(e.target)){e.preventDefault();if(!e.detail&&!pop)open(e.target)}else if(pop&&!pop.contains(e.target))close()},true);
+document.addEventListener('keydown',e=>{
+ if(!pop&&e.target.matches?.('input[type=date]:enabled:not([readonly])')&&e.altKey&&e.key==='ArrowDown'){e.preventDefault();calendar(e.target);return}
+ if(!pop){
+  if(eligible(e.target)&&['Enter',' ','ArrowUp','ArrowDown','F4'].includes(e.key)){e.preventDefault();open(e.target)}return
+ }
+ if(e.key==='Escape'||e.key==='Tab'){close(true);if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation()}return}
+ const items=[...pop.querySelectorAll('button:enabled')],i=items.indexOf(document.activeElement);
+ const step=pop.classList.contains('vl-calendar')?7:1;let j=({ArrowDown:i+step,ArrowUp:i-step,ArrowLeft:i-1,ArrowRight:i+1,Home:0,End:items.length-1,PageDown:i+6,PageUp:i-6})[e.key];
+ if(e.key.length===1&&e.key!==' '&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
+  const now=Date.now();term=(now-stamp>700?'':term)+e.key.toLocaleLowerCase();stamp=now;
+  j=items.findIndex(n=>n.innerText.trim().toLocaleLowerCase().startsWith(term));if(j<0)return
+ }
+ if(typeof j==='number'){e.preventDefault();items[Math.max(0,Math.min(items.length-1,j))]?.focus()}
+},true);
+window.addEventListener('resize',()=>close());
+window.addEventListener('scroll',e=>{if(pop&&!pop.contains(e.target))close()},true);
+document.addEventListener('focusin',e=>{if(pop&&source!==e.target&&!pop.contains(e.target))close()},true);
+new MutationObserver(()=>{if(pop&&!source?.isConnected)close()}).observe(document.documentElement,{subtree:true,childList:true});
+function calendar(t){
+ close();source=t;pop=h('div','glass-popover vl-calendar');pop.dataset.i18nIgnore='';
+ pop.setAttribute('role','dialog');pop.setAttribute('aria-label',t.labels?.[0]?.firstChild?.textContent?.trim()||t.name||'VALORA');
+ const lang=document.documentElement.lang||'en',iso=d=>d.toISOString().slice(0,10),date=(y,m,d)=>new Date(Date.UTC(y,m,d));
+ const now=new Date(),today=iso(date(now.getFullYear(),now.getMonth(),now.getDate()));
+ const value=t.value||(t.min&&today<t.min?t.min:t.max&&today>t.max?t.max:today);
+ let month=new Date(value.slice(0,7)+'-01T00:00:00Z');
+ const fmt=(d,options)=>d.toLocaleDateString(lang,{...options,timeZone:'UTC'});
+ const btn=(label,action,disabled=false)=>{const b=h('button','');b.type='button';b.textContent=label;b.disabled=disabled;b.onclick=action;return b};
+ function render(){
+  const y=month.getUTCFullYear(),m=month.getUTCMonth(),top=h('div','vl-month'),title=h('strong',''),week=h('div','vl-week'),days=h('div','vl-days');
+  title.textContent=fmt(month,{month:'long',year:'numeric'});title.setAttribute('aria-live','polite');
+  const turn=n=>{month=date(y,m+n,1);render()};
+  const prev=btn('‹',()=>turn(-1),y===1&&m===0||!!t.min&&iso(date(y,m,0))<t.min);
+  const next=btn('›',()=>turn(1),y===9999&&m===11||!!t.max&&iso(date(y,m+1,1))>t.max);
+  prev.setAttribute('aria-label',fmt(date(y,m-1,1),{month:'long',year:'numeric'}));next.setAttribute('aria-label',fmt(date(y,m+1,1),{month:'long',year:'numeric'}));
+  top.append(prev,title,next);
+  for(let i=0;i<7;i++){const day=h('span','');day.textContent=fmt(date(2024,0,i+1),{weekday:'short'});week.append(day)}
+  for(let i=1;i<=date(y,m+1,0).getUTCDate();i++){
+   const d=date(y,m,i),v=iso(d),button=btn(i,()=>{
+    close(true);if(t.value===v)return;t.value=v;
+    for(const name of ['input','change'])t.dispatchEvent(new Event(name,{bubbles:true}))
+   },!!t.min&&v<t.min||!!t.max&&v>t.max);
+   if(i===1)button.style.gridColumnStart=(d.getUTCDay()+6)%7+1;
+   button.setAttribute('aria-label',fmt(d,{dateStyle:'long'}));button.setAttribute('aria-pressed',String(t.value===v));
+   if(v===today)button.setAttribute('aria-current','date');days.append(button)
+  }
+  pop.replaceChildren(top,week,days);vlPlace(pop,t);
+  const focus=days.querySelector('[aria-pressed=true]:enabled,[aria-current=date]:enabled')||days.querySelector('button:enabled')||pop.querySelector('button:enabled');
+  focus?.focus({preventScroll:true})
+ }
+ document.body.append(pop);render()
+}
+document.addEventListener('click',e=>{
+ const t=e.target;if(!t.matches?.('input[type=date]:enabled:not([readonly])')||matchMedia('(forced-colors:active)').matches)return;
+ e.preventDefault();if(source===t)close(true);else calendar(t)
+},true);
 return{layout}
 })();
 </script><script>
@@ -1157,7 +1335,7 @@ function improveOverview(view,mode,month){
 <style> .experience-benefit{font-size:11px;font-weight:600;line-height:1.45;color:var(--gold,#78a7ff);overflow-wrap:anywhere}.vm-reference{margin:12px 0;border:1px solid #b59b6070!important;border-radius:13px;overflow-wrap:anywhere;min-width:0}.vm-reference summary{cursor:pointer;list-style:none;display:grid;gap:4px;padding-right:24px;position:relative;min-height:44px}.vm-reference summary::-webkit-details-marker{display:none}.vm-reference summary:after{content:'+';position:absolute;right:2px;top:10px;font-size:20px;color:var(--gold,#78a7ff)}.vm-reference[open] summary:after{content:'−'}.vm-reference-label{letter-spacing:.13em;font-size:10px;font-weight:700;color:var(--gold,#78a7ff)}.vm-reference summary strong{font-size:17px}.vm-reference summary small{font-size:12px;opacity:.8}.vm-reference-body section{padding:12px 0;border-top:1px solid #8884}.vm-reference-body h3{margin:0 0 6px;font-size:15px}.vm-reference-body p{margin:0;line-height:1.6;font-size:13px}.vm-reference-body{margin-top:12px}.vm-reference-note{border-left:3px solid #748198;padding:8px 10px;opacity:.9}</style></head>
 <style>
 .core-section{margin:0 0 16px}.core-section h2,.core-wish h2{margin:0 0 10px}.core-section summary{cursor:pointer;font-weight:600}.core-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:16px 0}.core-wish{padding:0!important;overflow:hidden;min-width:0;margin:0!important}.core-photo{width:100%;height:160px;object-fit:cover;display:block}.core-placeholder{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,#202228,#505b6c);color:#c5ccd9;letter-spacing:2px}.core-placeholder span{font-size:44px;font-family:Georgia,serif}.core-wish-body{padding:16px;overflow-wrap:anywhere}.core-order{color:var(--gold);font-size:15px}.core-stat{font-family:var(--font);font-size:25px;font-weight:600;margin:8px 0}.core-actions,.core-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.core-actions .set-outline,.core-tabs .set-outline{margin:0;white-space:normal}.core-tabs{margin-bottom:20px}.core-tabs .core-selected{background:var(--gold);color:#202228;border-color:var(--gold)}.core-form{display:grid;gap:12px}.core-form .set-field{min-width:0}.core-form input,.core-form select{max-width:100%;min-width:0}.core-form [hidden]{display:none!important}.core-inline{display:flex;align-items:center;gap:8px}.core-inline input{width:auto}.core-payment{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;border-top:1px solid currentColor;padding:12px 0;overflow-wrap:anywhere}.core-payment small{display:block;opacity:.75;margin-top:4px}.core-payment .core-actions{margin:0}.core-payment .set-outline{padding:7px 10px}.core-calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}.core-day{min-height:60px;border:1px solid #8e9b8a55;border-radius:6px;padding:4px;display:flex;flex-direction:column;gap:4px;align-items:center;justify-content:center}.core-day.has-due{background:#c9a96e24;border-color:var(--gold)}.core-day small{font-size:10px;overflow-wrap:anywhere;max-width:100%}.core-insight{padding:12px 0;border-top:1px solid #9c9b8255}.core-insight p{margin:5px 0}.core-insight small{display:block;opacity:.8;margin-bottom:8px}.core-link{color:inherit;text-decoration:underline}.core-title{margin:22px 0 12px}.core-section .m-wealth-grid>div{min-width:0}.core-section .m-wealth-grid strong{overflow-wrap:anywhere}.core-section .m-wealth-grid span{white-space:normal}.core-section .m-balance-number{overflow-wrap:anywhere}.core-section .set-help{color:inherit;opacity:.8}.core-section .core-form .set-help{opacity:.8}.core-section .set-field input[type=file]{padding:7px}.core-wish .m-between h2{overflow-wrap:anywhere}.mobile-nav .nav-button[data-id=wishlist] span{font-size:9px}@media(max-width:600px){.core-grid{grid-template-columns:1fr}.core-photo{height:170px}.core-payment{grid-template-columns:minmax(0,1fr) auto}.core-payment>button,.core-payment>.core-actions{grid-column:1/-1;justify-self:start}.core-day{min-height:48px}.core-day small{font-size:8px}.core-tabs button{flex:1;padding:8px 4px;font-size:12px}.mobile-nav .nav-button span{font-size:9px!important;white-space:normal;line-height:1.05;overflow-wrap:anywhere}.core-wish-body{padding:13px}}
-</style><body><div class="shell"><aside class="sidebar"><button type="button" class="brand brand-home sidebar-logo" data-id="overview" aria-label="VALORA – Overview"><span class="sidebar-logo-frame"><img src="./icon-192.png" width="84" height="84" alt="" decoding="async"></span></button><nav id="nav" aria-label="Main menu"></nav><div class="side-bottom" data-i18n-ignore><p>Plan better.<br>Live better.<br>Build wealth with intention.</p></div></aside><main><header class="topbar"><button type="button" class="mobile-brand brand-home" data-id="overview" aria-label="VALORA – Overview"><div class="brand-icon"><span>V</span><small>VALORA</small></div><div><span class="wordmark">VALORA</span><div class="brand-caption">PERSONAL WEALTH MANAGEMENT</div></div></button><div class="top-eyebrow">PRIVATE FINANCE / 2027</div><div class="top-actions"><label class="select-wrap"><span>Data</span><select id="mode" aria-label="Data view"><option value="demo">Sample data</option><option value="empty">My finances</option></select></label><button class="gear-button" data-id="settings" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.05.05-1.86 1.86-.05-.05A1.7 1.7 0 0 0 16 18.4a1.7 1.7 0 0 0-1 1.55V20h-2.6v-.05a1.7 1.7 0 0 0-1-1.55 1.7 1.7 0 0 0-1.88.34l-.05.05-1.86-1.86.05-.05A1.7 1.7 0 0 0 8 15a1.7 1.7 0 0 0-1.55-1H6v-2.6h.45A1.7 1.7 0 0 0 8 10.4a1.7 1.7 0 0 0-.34-1.88l-.05-.05 1.86-1.86.05.05A1.7 1.7 0 0 0 11.4 7a1.7 1.7 0 0 0 1-1.55V5H15v.45A1.7 1.7 0 0 0 16 7a1.7 1.7 0 0 0 1.88-.34l.05-.05 1.86 1.86-.05.05a1.7 1.7 0 0 0-.34 1.88 1.7 1.7 0 0 0 1.55 1H21V14h-.05A1.7 1.7 0 0 0 19.4 15Z" transform="translate(-1.5 -.5)"/></svg></button></div></header><div id="view"></div><footer>VALORA <span>·</span> Plan better. Live better. Build wealth with intention. <span>·</span> V0.9.9-glass-alpha-6.2</footer></main></div><nav id="mobile-nav" class="mobile-nav" aria-label="Mobile menu"></nav><script>
+</style><body><div class="shell"><aside class="sidebar"><button type="button" class="brand brand-home sidebar-logo" data-id="overview" aria-label="VALORA – Overview"><span class="sidebar-logo-frame"><img src="./icon-192.png" width="84" height="84" alt="" decoding="async"></span></button><nav id="nav" aria-label="Main menu"></nav><div class="side-bottom" data-i18n-ignore><p>Plan better.<br>Live better.<br>Build wealth with intention.</p></div></aside><main><header class="topbar"><button type="button" class="mobile-brand brand-home" data-id="overview" aria-label="VALORA – Overview"><div class="brand-icon"><span>V</span><small>VALORA</small></div><div><span class="wordmark">VALORA</span><div class="brand-caption">PERSONAL WEALTH MANAGEMENT</div></div></button><div class="top-eyebrow">PRIVATE FINANCE / 2027</div><div class="top-actions"><label class="select-wrap"><span>Data</span><select id="mode" aria-label="Data view"><option value="demo">Sample data</option><option value="empty">My finances</option></select></label><button class="gear-button" data-id="settings" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.05.05-1.86 1.86-.05-.05A1.7 1.7 0 0 0 16 18.4a1.7 1.7 0 0 0-1 1.55V20h-2.6v-.05a1.7 1.7 0 0 0-1-1.55 1.7 1.7 0 0 0-1.88.34l-.05.05-1.86-1.86.05-.05A1.7 1.7 0 0 0 8 15a1.7 1.7 0 0 0-1.55-1H6v-2.6h.45A1.7 1.7 0 0 0 8 10.4a1.7 1.7 0 0 0-.34-1.88l-.05-.05 1.86-1.86.05.05A1.7 1.7 0 0 0 11.4 7a1.7 1.7 0 0 0 1-1.55V5H15v.45A1.7 1.7 0 0 0 16 7a1.7 1.7 0 0 0 1.88-.34l.05-.05 1.86 1.86-.05.05a1.7 1.7 0 0 0-.34 1.88 1.7 1.7 0 0 0 1.55 1H21V14h-.05A1.7 1.7 0 0 0 19.4 15Z" transform="translate(-1.5 -.5)"/></svg></button></div></header><div id="view"></div><footer>VALORA <span>·</span> Plan better. Live better. Build wealth with intention. <span>·</span> V0.9.9-glass-alpha-7.0</footer></main></div><nav id="mobile-nav" class="mobile-nav" aria-label="Mobile menu"></nav><script>
 /* Settings & local persistence. Settings and personal monthly records. */
 window.ValoraSettings=(()=>{
  const KEY='valora.settings.v1', currencies=['EUR','USD','GBP','HUF','CHF','CAD','AUD','NZD','PLN','CZK','SEK','NOK','DKK','JPY','RON','INR','SGD','AED','BRL','MXN','ZAR'];
@@ -2568,4 +2746,168 @@ html[data-theme] :is(.glass-focus-menu,.glass-popover,.glass-search-panel,.glass
 html[data-theme] .discover-tour{z-index:12002!important}html[data-theme] .discover-ring{z-index:12001!important}
 html[data-theme] .glass-spend-group .m-chevron{width:9px;height:9px;flex:none;border-right:2px solid var(--glass-muted);border-bottom:2px solid var(--glass-muted);transform:rotate(45deg);margin:0 4px 4px}html[data-theme] .glass-spend-group[open] .m-chevron{transform:rotate(225deg);margin-top:5px}
 @media(prefers-reduced-transparency:reduce){html[data-theme] :is(.ov2-card,.kpi,.glass-spend-summary,.glass-spend-group,.glass-focus-menu,.glass-popover,.glass-search-panel,.glass-focus-float){background:var(--glass-card)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}}
+</style><style id="valora-prism">html[data-theme]{
+ --vl-rim:linear-gradient(145deg,#50576875 1%,#ffffffde 18%,#fff 37%,#ffffff68 52%,#454b5c63 75%,#fff 96%);
+ --vl-body:linear-gradient(148deg,#dae0ea77,#ffffffa6 56%,#ced5df70);
+ --vl-panel:linear-gradient(135deg,#edf0f5f2,#fafbfddd 58%,#e0e6f0ef);
+ --vl-shadow:inset 1px 2px 4px #ffffffed,inset -2px -3px 6px #ffffffba,inset 0 5px 13px #40516a19,0 6px 12px -5px #27334e33,0 14px 26px -14px #25314c30;
+ --vl-green:#075c4b;--vl-tint:linear-gradient(135deg,#a4dfcd82,#d9f5edbd 45%,#91cbbd66);
+ --vl-rule:#3c506422;--vl-floor:#f2f4f8;--vl-border:1px solid transparent;
+}
+html[data-theme=dark]{
+ --vl-body:linear-gradient(145deg,#15181e83,#51565e52 65%,#13181e80);
+ --vl-panel:linear-gradient(145deg,#272b32fa,#343941eb 60%,#21252bf7);
+ --vl-rim:linear-gradient(148deg,#06090ea8 3%,#ffffff55 19%,#fff 34%,#ffffff22 54%,#05080b98 76%,#ffffffba);
+ --vl-shadow:inset 0 1px 3px #ffffff3d,inset -2px -2px 6px #ffffff17,inset 0 5px 13px #080c1461,0 5px 10px -4px #0006,0 16px 27px -14px #0007;
+ --vl-green:#a4f6df;--vl-tint:linear-gradient(130deg,#20483fc9,#557a73ab,#235049c9);--vl-rule:#d5e5f024;--vl-floor:#262b32;
+}
+.vl-icon{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none;pointer-events:none}
+html[data-theme] body :is(.glass-focus-trigger,.glass-focus-close,.glass-focus-fab,.gear-button,.set-outline,.ov2-outline,.tx-tabs,.set-primary,.ov2-primary,[data-tx-compose],.glass-search-button,.glass-settings-nav,.glass-focus-menu,.glass-popover,.glass-search-panel,.glass-focus-float,.glass-undo-toast,.glass-focus-panel,.discover-tour,#more-menu,.ov2-editor,.tx-panel,.set-panel,.experience-card,.valora-theme-card,.income-type-card,.preset,.journey-device,.glass-settings-pane,.iv-editor,.discover-card,.experience-settings,.vm-reference,.goal-card,.destination-card,.journey-checklist,.glass-month-details,.glass-page-section,.glass-spend-group,.m-card,.panel,.kpi,.ov2-card){
+ border:var(--vl-border)!important;box-shadow:var(--vl-shadow)!important;
+ background:var(--vl-fill,var(--vl-body)) padding-box,var(--vl-rim) border-box!important;
+}
+html[data-theme] body :is(.glass-focus-trigger,.glass-focus-close,.glass-focus-fab,.gear-button,.set-outline,.ov2-outline,.tx-tabs,.glass-search-button){--vl-fill:var(--vl-body);border-radius:999px!important;color:var(--glass-text)!important}
+html[data-theme] body :is(.glass-focus-trigger,.set-outline,.ov2-outline,.set-primary,.ov2-primary,[data-tx-compose]){min-height:44px;font-weight:600;transition:box-shadow .16s,filter .16s}
+html[data-theme] body :is(.glass-focus-trigger,.set-outline,.ov2-outline,.set-primary,.ov2-primary,[data-tx-compose]):hover{filter:brightness(1.05);box-shadow:var(--vl-shadow),0 0 0 2px #56b9a440!important}
+html[data-theme] body :is(.glass-focus-menu,.glass-popover,.glass-search-panel,.glass-focus-float,.glass-undo-toast,.discover-tour,#more-menu,.ov2-editor,.tx-panel,.glass-settings-nav,.glass-focus-panel,.set-panel){
+ --vl-fill:var(--vl-panel);border-radius:26px!important;color:var(--glass-text)!important;
+ backdrop-filter:blur(24px) saturate(1.25)!important;-webkit-backdrop-filter:blur(24px) saturate(1.25)!important
+}
+html[data-theme] body :is(.glass-focus-menu,.glass-popover,#more-menu){
+ padding:8px!important;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;max-width:calc(100vw - 24px);z-index:11005;
+ box-shadow:var(--vl-shadow),0 22px 48px -16px #0f172a4a!important;box-sizing:border-box;scroll-padding:8px;
+}
+html[data-theme] body :is(.glass-focus-option,.glass-popover button,.glass-search-result,:where(#more-menu) button,.glass-settings-link,.tx-tabs button){
+ display:flex;align-items:center;text-align:left;gap:12px;min-height:46px;padding:11px 15px!important;line-height:1.36;white-space:normal!important;overflow-wrap:anywhere;box-shadow:none!important;border:1px solid transparent!important;background:transparent!important;color:var(--glass-text)!important;border-radius:20px!important;font-size:15px;font-weight:520;
+}
+html[data-theme] body .glass-focus-option{justify-content:flex-start}
+html[data-theme] body .glass-focus-option:after{margin-left:auto;line-height:1}
+html[data-theme] body .glass-popover button span{flex:1;min-width:0}
+html[data-theme] body :is(.glass-focus-option,.glass-popover button,.glass-settings-link,.glass-search-result,:where(#more-menu) button,.tx-tabs button,.experience-card,.valora-theme-card,.income-type-card,.preset):is(:hover:not(:disabled),:focus-visible,[aria-selected=true],[aria-current=page],[aria-pressed=true],.active,.selected,.is-selected){
+ background:var(--vl-tint) padding-box,var(--vl-rim) border-box!important;color:var(--vl-green)!important;box-shadow:var(--vl-shadow)!important;border-color:transparent!important
+}
+html[data-theme] body :is(.set-primary,.ov2-primary,[data-tx-compose],.tx-form button[type=submit],form button[type=submit]:not(.danger)){
+ --vl-fill:linear-gradient(155deg,#174a41,#266a5a 48%,#104038);
+ background:var(--vl-fill) padding-box,linear-gradient(145deg,#5b998b,#e6fff8,#5a9e91,#b3ffee) border-box!important;
+ border:var(--vl-border)!important;border-radius:99px!important;color:white!important;
+ box-shadow:inset 0 2px 5px #ffffff60,inset 0 -3px 7px #8dfbd740,0 6px 14px -5px #083a3759!important
+}
+html[data-theme] body :is(input:not([type]),input:is([type=text],[type=number],[type=date],[type=month],[type=email],[type=search],[type=password],[type=time],[type=url]),textarea,select){
+ background:var(--vl-body) padding-box,var(--vl-rim) border-box!important;color:var(--glass-text)!important;caret-color:var(--vl-green);
+ border:var(--vl-border)!important;border-radius:15px!important;box-shadow:inset 0 2px 6px #1e32441a,0 1px 2px #52596919!important;min-width:0;max-width:100%;font-variant-numeric:tabular-nums
+}
+html[data-theme] body select:not([multiple])[size="1"],html[data-theme] body select:not([multiple]):not([size]){
+ appearance:none!important;padding-inline:13px 33px!important;cursor:pointer;text-overflow:ellipsis;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='m5 8 5 5 5-5' fill='none' stroke='%237d9297' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") right 10px center/17px no-repeat,var(--vl-body) padding-box,var(--vl-rim) border-box!important
+}
+html[data-theme] body :is(form,.set-fields,.glass-focus-panel,.glass-settings-pane,.ov2-editor) :is(select,input:not([type=checkbox],[type=radio],[type=range],[type=hidden]),textarea){min-height:43px;padding:10px 12px}
+html[data-theme] body :is(input,textarea,select,button,summary,a):focus-visible,html[data-theme] body select[aria-expanded=true]{outline:2px solid var(--vl-green)!important;outline-offset:2px}
+html[data-theme] body input:is([type=radio],[type=checkbox]){width:19px;height:19px;min-height:0;flex-shrink:0;accent-color:#18765f;cursor:pointer}
+html[data-theme] body input[type=range]{accent-color:#197c69}
+html[data-theme] body input[type=file]::file-selector-button{border:1px solid var(--vl-rule);border-radius:99px;background:var(--vl-tint);color:var(--vl-green);padding:10px 16px;cursor:pointer}
+html[data-theme] body :is(.glass-focus-panel,.glass-settings-pane-body,.settings-organized,.iv-editor,.m-card,.panel) details{border-radius:18px!important;border-color:var(--vl-rule)!important}
+html[data-theme] body details>summary{cursor:pointer;line-height:1.4;overflow-wrap:anywhere}
+html[data-theme] body details[open]>summary{color:var(--vl-green)!important}
+html[data-theme] body :is(.glass-focus-panel,.glass-settings-pane-body,.settings-organized,.iv-editor,.m-card,.panel) details>summary:hover{background:var(--vl-tint)!important;border-radius:16px}
+html[data-theme] body :is(.glass-focus-panel,.glass-settings-pane-body,form,.ov2-editor) :is(h2,h3){letter-spacing:-.025em}
+html[data-theme] body .glass-settings-icon{color:var(--vl-green);background:none;display:grid;place-items:center}
+.vl-group{padding:10px 15px;font-size:13px;font-weight:650;color:var(--glass-muted)}
+html[data-theme] body #tx-composer .tx-panel{max-width:580px;margin:16px auto;padding:clamp(16px,3vw,32px)!important}
+#tx-composer .m-kicker{display:none}
+html[data-theme] #tx-composer .tx-panel h2{font-size:clamp(24px,3vw,32px);letter-spacing:-.035em;margin:0 0 16px}
+html[data-theme] #tx-composer .tx-tabs{display:grid!important;grid-template-columns:1fr 1fr;width:100%;padding:4px;gap:3px}
+html[data-theme] #tx-composer .tx-tabs button{justify-content:center;text-align:center;padding:8px!important}
+html[data-theme] #tx-composer .tx-note{font-size:13px;line-height:1.45;margin:14px 2px;color:var(--glass-muted)}
+html[data-theme] body #tx-composer #tx-form{display:flex!important;flex-direction:column;gap:0!important;width:100%}
+html[data-theme] body #tx-composer #tx-form>label{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid var(--vl-rule);padding:8px 0;font-size:15px;font-weight:500;min-width:0;color:var(--glass-text)}
+html[data-theme] body #tx-composer #tx-form>label:has([name=amount]){order:-1;flex-direction:column;gap:2px;color:var(--glass-muted);font-size:13px}
+html[data-theme] body #tx-composer #tx-form input[name=amount]{font-size:clamp(32px,4vw,48px)!important;text-align:center;font-weight:620;letter-spacing:-.035em;appearance:textfield;line-height:1.2;height:auto;width:100%;padding:5px 0 12px;background:none!important;box-shadow:none!important}
+#tx-form input[type=number]::-webkit-inner-spin-button{appearance:none}
+html[data-theme] body #tx-composer #tx-form :is(select,input[type=date]){width:64%;text-align:right;font-size:15px}
+html[data-theme] body #tx-composer #tx-form label:has(textarea){align-items:stretch;flex-direction:column;margin-top:8px;border:0}
+html[data-theme] body #tx-composer #tx-form textarea{min-height:60px;height:64px}
+html[data-theme] body #tx-composer #tx-form button[type=submit]{margin-top:16px;min-height:50px;font-size:17px}
+@media(max-width:680px){
+ html[data-theme] body :is(.glass-focus-panel,.glass-settings-pane-body,.tx-panel,.set-panel){padding:14px!important;border-radius:21px!important;min-width:0}
+ html[data-theme] body :is(.glass-focus-option,.glass-popover button){min-height:48px;padding:11px 12px!important;font-size:15px}
+ html[data-theme] body :is(form,.glass-focus-panel,.set-fields) :is(input,textarea,select){font-size:16px!important}
+ html[data-theme] body #tx-composer #tx-form>label:not(:has([name=amount])){align-items:stretch;flex-direction:column;gap:5px}
+ html[data-theme] body #tx-composer #tx-form :is(select,input[type=date]){width:100%;text-align:left}
+}
+@media(prefers-reduced-transparency:reduce){html[data-theme] body{--vl-panel:linear-gradient(var(--vl-floor),var(--vl-floor));--vl-body:var(--vl-panel)}}
+@media(forced-colors:active){html[data-theme] body select{appearance:auto!important}html[data-theme] body [role=option][aria-selected=true]{outline:2px solid Highlight!important}}
+html[data-theme=light] body{
+ --vl-body:linear-gradient(158deg,#e7ebf1f5,#f8f9fbf5 54%,#e0e5eced);
+ --vl-tint:linear-gradient(135deg,#b7e5d8f6,#dcf6eef7 45%,#addbcff5)
+}
+html[data-theme=dark] body{
+ --vl-body:linear-gradient(155deg,#252a32f8,#414750f7 65%,#30343bf5);
+ --vl-tint:linear-gradient(135deg,#1d4e44fa,#426962f5,#234c44fa)
+}
+html[data-theme] body :is(.ov2-card,.kpi,.m-card,.panel,.glass-spend-group):not(.tx-panel){--vl-fill:linear-gradient(150deg,var(--glass-card),color-mix(in srgb,var(--glass-soft) 94%,transparent))}
+html[data-theme] body #tx-composer #tx-form input[name=amount]{border-color:transparent!important}
+html[data-theme] body #tx-composer .tx-panel{gap:4px!important}
+html[data-theme] body .glass-settings-pane{border-radius:26px!important}
+@media(min-width:1050px){
+ html[data-theme] body .glass-settings-pane{background:none!important;border:none!important;box-shadow:none!important}
+ html[data-theme] body .glass-settings-shell{grid-template-columns:clamp(245px,20vw,295px) minmax(0,1fr)}
+}
+html[data-theme] body .glass-focus-menu-wrap .glass-focus-trigger{padding-inline:19px!important}
+html[data-theme] body #more-menu{max-height:calc(100dvh - 120px)}
+html[data-theme] body :is(.glass-focus-menu,.glass-popover,.glass-settings-nav,.tx-panel,.glass-focus-panel,.glass-search-panel){--vl-rim:linear-gradient(148deg,#131b2b7d 1%,#ffffff70 15%,#fff 31%,#ffffff55 53%,#121a2666 77%,#fffe 94%)}
+html[data-theme] body :is(.glass-focus-trigger,.set-outline,.ov2-outline,.tx-tabs){box-shadow:inset 0 2px 3px #ffffff80,inset 0 6px 12px #1119281c,inset 1px -2px 4px #ffffff75,0 8px 15px -6px #1a253944!important}
+html[data-theme] body :is(.glass-focus-option,.glass-popover button):focus-visible{outline-offset:-2px}
+html[data-theme] body .glass-settings-pane-body .set-fields{gap:16px}
+html[data-theme=dark] body :is(input,textarea,select){color-scheme:dark}
+html[data-theme] body #tx-composer .tx-panel{display:flex!important;flex-direction:column;align-items:stretch}
+html[data-theme] body #tx-composer .tx-panel .tx-tabs{margin:0!important}
+html[data-theme] body #tx-composer .tx-panel h2{margin-bottom:10px!important}
+@media(max-width:760px){
+ html[data-theme] body .page-head:has(.glass-focus-actions){display:flex!important;flex-flow:row wrap!important;align-items:center!important;gap:12px!important}
+ html[data-theme] body .page-head:has(.glass-focus-actions)>div:first-child{flex:1 1 auto!important;min-width:min-content!important;max-width:100%}
+ html[data-theme] body .page-head:has(.glass-focus-actions) h1{font-size:clamp(24px,6.7vw,32px)!important;word-break:normal;overflow-wrap:normal}
+ html[data-theme] body .page-head>.glass-focus-actions{flex:1 0 100%!important;width:100%!important;justify-content:flex-start!important;flex-wrap:wrap!important;margin:0!important}
+ html[data-theme] body .page-head>.m-month-select{width:128px!important;flex:0 0 128px!important}
+ html[data-theme] body .glass-settings-mobile-title{padding:16px!important}
+}
+html[data-theme] body .glass-focus-panel :is(.glass-focus-unwrapped,.discover-card){background:none!important;border:none!important;box-shadow:none!important;padding:0!important}
+html[data-theme] body :is(.glass-focus-panel,.glass-settings-pane,.set-panel,.m-card,.goal-card,.panel) details:not(.glass-focus-unwrapped)>summary:not([class]){
+ display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:none;padding:12px 14px!important;min-height:44px;
+ font-size:14px;font-weight:600;line-height:1.4;border-radius:16px;background:var(--vl-body)!important;color:var(--glass-text)!important;border:1px solid var(--vl-rule)
+}
+html[data-theme] body details>summary:not([class])::-webkit-details-marker{display:none}
+html[data-theme] body :is(.glass-focus-panel,.glass-settings-pane,.set-panel,.m-card,.goal-card,.panel) details:not(.glass-focus-unwrapped)>summary:not([class])::after{
+ content:'';display:block;width:7px;height:7px;flex:none;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:0 3px 4px auto
+}
+html[data-theme] body :is(.glass-focus-panel,.glass-settings-pane,.set-panel,.m-card,.goal-card,.panel) details[open]:not(.glass-focus-unwrapped)>summary:not([class]){background:var(--vl-tint)!important;color:var(--vl-green)!important;margin-bottom:10px}
+html[data-theme] body :is(.glass-focus-panel,.glass-settings-pane,.set-panel,.m-card,.goal-card,.panel) details[open]:not(.glass-focus-unwrapped)>summary:not([class])::after{transform:rotate(225deg);margin-bottom:-3px}
+html[data-theme] body :is(.vp-pocket,.core-insight,.timing-rule-card,.vc-detail,.intel-coverage,.timing-receipt-form,.iv-form,.income-amount-panel,.ga-panel,.practice-box,.journey-task){border-radius:19px!important;border-color:var(--vl-rule)!important}
+html[data-theme] body :is(.vp-pocket,.core-insight,.timing-rule-card,.timing-receipt-form,.iv-form,.income-amount-panel,.ga-panel){background:var(--vl-body)!important}
+html[data-theme] body .glass-settings-link[aria-current=page]{background:var(--vl-tint) padding-box,var(--vl-rim) border-box!important;box-shadow:var(--vl-shadow)!important}
+html[data-theme] body .glass-settings-link:not([aria-current=page]):hover{background:var(--vl-body)!important;box-shadow:none!important}
+html[data-theme] body :is(.glass-settings-link,.glass-focus-option,.glass-popover button):not(:focus-visible){outline:none}
+@media(forced-colors:none){
+ html[data-theme] body input:is([type=checkbox],[type=radio]):not([role=switch]){
+ appearance:none!important;background:var(--vl-body)!important;border:1px solid var(--glass-muted)!important;
+ border-radius:6px!important;padding:0!important;width:19px!important;height:19px!important;box-shadow:inset 0 1px 3px #142b3822!important
+ }
+ html[data-theme] body input[type=radio]:not([role=switch]){border-radius:50%!important}
+ html[data-theme] body input[type=radio]:checked:not([role=switch]){background:radial-gradient(circle,#fff 0 32%,#176450 36% 100%)!important;border-color:#1d7561!important}
+ html[data-theme] body input[type=checkbox]:checked:not([role=switch]){background:#176450 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='m5 10 3 3 7-7' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat!important;border-color:#176450!important}
+}
+html[data-theme] body .glass-popover.vl-calendar{width:min(340px,calc(100vw - 24px))!important;padding:13px!important}
+.vl-week,.vl-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;text-align:center}
+.vl-week{font-size:12px;font-weight:600;color:var(--glass-muted);padding:10px 0}
+.vl-month{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:15px}
+html[data-theme] body .glass-popover.vl-calendar button{justify-content:center;min-height:39px;width:100%;padding:0!important;font-variant-numeric:tabular-nums}
+html[data-theme] body .glass-popover.vl-calendar .vl-month button{width:39px;font-size:23px}
+html[data-theme] body .glass-popover.vl-calendar button:disabled{opacity:.32}
+html[data-theme] body input[type=date]:not(:disabled):not([readonly]){cursor:pointer}
+html[data-theme] body .glass-popover.vl-calendar .vl-days button{white-space:nowrap!important;padding:0!important;min-width:0!important;gap:0;line-height:1.2}
+html[data-theme] body .glass-popover.vl-calendar button[aria-current=date]{text-decoration:underline;text-underline-offset:4px}
+html[data-theme] body .glass-popover.vl-calendar .vl-week{font-size:11px}
+html[data-theme] body .glass-popover.vl-calendar button[aria-pressed=true]{background:var(--vl-tint) padding-box,var(--vl-rim) border-box!important;box-shadow:var(--vl-shadow)!important}
+html[data-theme] body #tx-composer #tx-form input::placeholder,html[data-theme] body #tx-composer #tx-form textarea::placeholder{color:var(--glass-muted);opacity:1}
+html[data-theme] body #tx-composer #tx-form button[type=submit]{background:linear-gradient(150deg,#174a41,#266a5a 48%,#104038) padding-box,linear-gradient(145deg,#5b998b,#e6fff8,#5a9e91,#b3ffee) border-box!important;color:white!important}
+html[data-theme] body .glass-focus-option:hover,html[data-theme] body .glass-focus-option:focus-visible,html[data-theme] body .glass-popover button[aria-selected=true]{background:var(--vl-tint) padding-box,var(--vl-rim) border-box!important}
 </style></body></html>
