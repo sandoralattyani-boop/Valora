@@ -1,13 +1,13 @@
 {
   "id": "./",
-  "name": "VALORA \u2014 Personal Wealth Management",
+  "name": "VALORA — Personal Wealth Management",
   "short_name": "VALORA",
-  "description": "Plan, spend, save and grow \u2014 all in one place.",
+  "description": "Plan, spend, save and grow — all in one place.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f7f5ef",
-  "theme_color": "#003d29",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
   "lang": "en",
   "icons": [
     {
