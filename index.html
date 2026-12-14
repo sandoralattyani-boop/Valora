@@ -1790,7 +1790,7 @@ function improveOverview(view,mode,month){
 <style> .experience-benefit{font-size:11px;font-weight:600;line-height:1.45;color:var(--gold,#78a7ff);overflow-wrap:anywhere}.vm-reference{margin:12px 0;border:1px solid #b59b6070!important;border-radius:13px;overflow-wrap:anywhere;min-width:0}.vm-reference summary{cursor:pointer;list-style:none;display:grid;gap:4px;padding-right:24px;position:relative;min-height:44px}.vm-reference summary::-webkit-details-marker{display:none}.vm-reference summary:after{content:'+';position:absolute;right:2px;top:10px;font-size:20px;color:var(--gold,#78a7ff)}.vm-reference[open] summary:after{content:'−'}.vm-reference-label{letter-spacing:.13em;font-size:10px;font-weight:700;color:var(--gold,#78a7ff)}.vm-reference summary strong{font-size:17px}.vm-reference summary small{font-size:12px;opacity:.8}.vm-reference-body section{padding:12px 0;border-top:1px solid #8884}.vm-reference-body h3{margin:0 0 6px;font-size:15px}.vm-reference-body p{margin:0;line-height:1.6;font-size:13px}.vm-reference-body{margin-top:12px}.vm-reference-note{border-left:3px solid #748198;padding:8px 10px;opacity:.9}</style></head>
 <style>
 .core-section{margin:0 0 16px}.core-section h2,.core-wish h2{margin:0 0 10px}.core-section summary{cursor:pointer;font-weight:600}.core-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:16px 0}.core-wish{padding:0!important;overflow:hidden;min-width:0;margin:0!important}.core-photo{width:100%;height:160px;object-fit:cover;display:block}.core-placeholder{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,#202228,#505b6c);color:#c5ccd9;letter-spacing:2px}.core-placeholder span{font-size:44px;font-family:Georgia,serif}.core-wish-body{padding:16px;overflow-wrap:anywhere}.core-order{color:var(--gold);font-size:15px}.core-stat{font-family:var(--font);font-size:25px;font-weight:600;margin:8px 0}.core-actions,.core-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.core-actions .set-outline,.core-tabs .set-outline{margin:0;white-space:normal}.core-tabs{margin-bottom:20px}.core-tabs .core-selected{background:var(--gold);color:#202228;border-color:var(--gold)}.core-form{display:grid;gap:12px}.core-form .set-field{min-width:0}.core-form input,.core-form select{max-width:100%;min-width:0}.core-form [hidden]{display:none!important}.core-inline{display:flex;align-items:center;gap:8px}.core-inline input{width:auto}.core-payment{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;border-top:1px solid currentColor;padding:12px 0;overflow-wrap:anywhere}.core-payment small{display:block;opacity:.75;margin-top:4px}.core-payment .core-actions{margin:0}.core-payment .set-outline{padding:7px 10px}.core-calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}.core-day{min-height:60px;border:1px solid #8e9b8a55;border-radius:6px;padding:4px;display:flex;flex-direction:column;gap:4px;align-items:center;justify-content:center}.core-day.has-due{background:#c9a96e24;border-color:var(--gold)}.core-day small{font-size:10px;overflow-wrap:anywhere;max-width:100%}.core-insight{padding:12px 0;border-top:1px solid #9c9b8255}.core-insight p{margin:5px 0}.core-insight small{display:block;opacity:.8;margin-bottom:8px}.core-link{color:inherit;text-decoration:underline}.core-title{margin:22px 0 12px}.core-section .m-wealth-grid>div{min-width:0}.core-section .m-wealth-grid strong{overflow-wrap:anywhere}.core-section .m-wealth-grid span{white-space:normal}.core-section .m-balance-number{overflow-wrap:anywhere}.core-section .set-help{color:inherit;opacity:.8}.core-section .core-form .set-help{opacity:.8}.core-section .set-field input[type=file]{padding:7px}.core-wish .m-between h2{overflow-wrap:anywhere}.mobile-nav .nav-button[data-id=wishlist] span{font-size:9px}@media(max-width:600px){.core-grid{grid-template-columns:1fr}.core-photo{height:170px}.core-payment{grid-template-columns:minmax(0,1fr) auto}.core-payment>button,.core-payment>.core-actions{grid-column:1/-1;justify-self:start}.core-day{min-height:48px}.core-day small{font-size:8px}.core-tabs button{flex:1;padding:8px 4px;font-size:12px}.mobile-nav .nav-button span{font-size:9px!important;white-space:normal;line-height:1.05;overflow-wrap:anywhere}.core-wish-body{padding:13px}}
-</style><body><div class="shell"><aside class="sidebar"><button type="button" class="brand brand-home sidebar-logo" data-id="overview" aria-label="VALORA – Overview"><span class="sidebar-logo-frame"><img src="./icon-192.png" width="84" height="84" alt="" decoding="async"></span></button><nav id="nav" aria-label="Main menu"></nav><div class="side-bottom" data-i18n-ignore><p>Plan better.<br>Live better.<br>Build wealth with intention.</p></div></aside><main><header class="topbar"><button type="button" class="mobile-brand brand-home" data-id="overview" aria-label="VALORA – Overview"><div class="brand-icon"><span>V</span><small>VALORA</small></div><div><span class="wordmark">VALORA</span><div class="brand-caption">PERSONAL WEALTH MANAGEMENT</div></div></button><div class="top-eyebrow">PRIVATE FINANCE / 2027</div><div class="top-actions"><label class="select-wrap"><span>Data</span><select id="mode" aria-label="Data view"><option value="demo">Sample data</option><option value="empty">My finances</option></select></label><button class="gear-button" data-id="settings" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.05.05-1.86 1.86-.05-.05A1.7 1.7 0 0 0 16 18.4a1.7 1.7 0 0 0-1 1.55V20h-2.6v-.05a1.7 1.7 0 0 0-1-1.55 1.7 1.7 0 0 0-1.88.34l-.05.05-1.86-1.86.05-.05A1.7 1.7 0 0 0 8 15a1.7 1.7 0 0 0-1.55-1H6v-2.6h.45A1.7 1.7 0 0 0 8 10.4a1.7 1.7 0 0 0-.34-1.88l-.05-.05 1.86-1.86.05.05A1.7 1.7 0 0 0 11.4 7a1.7 1.7 0 0 0 1-1.55V5H15v.45A1.7 1.7 0 0 0 16 7a1.7 1.7 0 0 0 1.88-.34l.05-.05 1.86 1.86-.05.05a1.7 1.7 0 0 0-.34 1.88 1.7 1.7 0 0 0 1.55 1H21V14h-.05A1.7 1.7 0 0 0 19.4 15Z" transform="translate(-1.5 -.5)"/></svg></button></div></header><div id="view"></div><footer>VALORA <span>·</span> Plan better. Live better. Build wealth with intention. <span>·</span> V0.9.12-test</footer></main></div><nav id="mobile-nav" class="mobile-nav" aria-label="Mobile menu"></nav><script>
+</style><body><div class="shell"><aside class="sidebar"><button type="button" class="brand brand-home sidebar-logo" data-id="overview" aria-label="VALORA – Overview"><span class="sidebar-logo-frame"><img src="./icon-192.png" width="84" height="84" alt="" decoding="async"></span></button><nav id="nav" aria-label="Main menu"></nav><div class="side-bottom" data-i18n-ignore><p>Plan better.<br>Live better.<br>Build wealth with intention.</p></div></aside><main><header class="topbar"><button type="button" class="mobile-brand brand-home" data-id="overview" aria-label="VALORA – Overview"><div class="brand-icon"><span>V</span><small>VALORA</small></div><div><span class="wordmark">VALORA</span><div class="brand-caption">PERSONAL WEALTH MANAGEMENT</div></div></button><div class="top-eyebrow">PRIVATE FINANCE / 2027</div><div class="top-actions"><label class="select-wrap"><span>Data</span><select id="mode" aria-label="Data view"><option value="demo">Sample data</option><option value="empty">My finances</option></select></label><button class="gear-button" data-id="settings" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.05.05-1.86 1.86-.05-.05A1.7 1.7 0 0 0 16 18.4a1.7 1.7 0 0 0-1 1.55V20h-2.6v-.05a1.7 1.7 0 0 0-1-1.55 1.7 1.7 0 0 0-1.88.34l-.05.05-1.86-1.86.05-.05A1.7 1.7 0 0 0 8 15a1.7 1.7 0 0 0-1.55-1H6v-2.6h.45A1.7 1.7 0 0 0 8 10.4a1.7 1.7 0 0 0-.34-1.88l-.05-.05 1.86-1.86.05.05A1.7 1.7 0 0 0 11.4 7a1.7 1.7 0 0 0 1-1.55V5H15v.45A1.7 1.7 0 0 0 16 7a1.7 1.7 0 0 0 1.88-.34l.05-.05 1.86 1.86-.05.05a1.7 1.7 0 0 0-.34 1.88 1.7 1.7 0 0 0 1.55 1H21V14h-.05A1.7 1.7 0 0 0 19.4 15Z" transform="translate(-1.5 -.5)"/></svg></button></div></header><div id="view"></div><footer>VALORA <span>·</span> Plan better. Live better. Build wealth with intention. <span>·</span> V0.9.13-test</footer></main></div><nav id="mobile-nav" class="mobile-nav" aria-label="Mobile menu"></nav><script>
 /* Settings & local persistence. Settings and personal monthly records. */
 (function(){
 window.editionInfo=(only='')=>{
@@ -1847,7 +1847,9 @@ window.Vault=(()=>{
    const check=()=>{if(raw()!==s||seen!==s||base()!==m||ss()?.id!==a.id)throw Error('409')};
    check();
    const manual=action==='load'||action==='backup';
-   const remote=await api(action==='backup'?'backup':manual?'state':'state?rev='+old.rev);
+   // A changed plan can use a conditional write directly. On a lost response compare the encrypted remote version before retrying.
+   const dirty=!manual&&action==='auto'&&s&&h!==old.hash;
+   const remote=dirty?{rev:old.rev}:await api(action==='backup'?'backup':manual?'state':'state?rev='+old.rev);
    check();
    if(action==='delete'){
     if(remote.rev!==old.rev||s&&old.hash!==h)throw Error('409');
@@ -1870,7 +1872,14 @@ window.Vault=(()=>{
     ValoraSettings.validate(JSON.parse(s));
     const data=await pack(s);check();
     if(data.length>250000){notify(t('Too large. Export locally.','Túl nagy. Exportáld helyben.','Zu groß. Lokal exportieren.'));return}
-    const r=await api('state','PUT',{rev:old.rev,data,op:random()});
+    let r;
+    try{r=await api('state','PUT',{rev:old.rev,data,op:random()})}
+    catch(e){
+     if(e.message!=='409')throw e;
+     const newer=await api('state');check();
+     if(!newer.data||await digest(await unpack(newer.data))!==h)throw e;
+     r=newer
+    }
     if(m!==base()||ss()?.id!==a.id)throw Error('409');
     localStorage.setItem(meta,JSON.stringify({rev:r.rev,hash:h}));
     if(raw()!==s)again=true;
@@ -1878,6 +1887,41 @@ window.Vault=(()=>{
    notify(t('Checked','Ellenőrizve','Geprüft')+' · '+new Date().toLocaleTimeString())
   }catch(e){fail(e)}finally{busy=false;if(again){again=false;setTimeout(sync,500)}}
  }
+ async function recoveryFile(){
+  const rescue=random(),iv=crypto.getRandomValues(new Uint8Array(12));
+  const box=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:enc.encode('VALORA-RECOVERY-1')},await cryptKey(rescue),enc.encode(a.secret));
+  const payload='VALORA1.'+btoa([...iv,...new Uint8Array(box)].map(x=>String.fromCharCode(x)).join(''));
+  const anchor=document.createElement('a');
+  anchor.href=URL.createObjectURL(new Blob([payload],{type:'text/plain'}));
+  anchor.download='VALORA-'+a.id.slice(0,8)+'.recovery';anchor.click();setTimeout(()=>URL.revokeObjectURL(anchor.href),30000);
+  const el=document.querySelector('#v-rescue');el.hidden=false;el.value=rescue;el.select();
+  notify(t('Save this recovery key separately from the downloaded file. Both are required.','A helyreállító kulcsot a letöltött fájltól elkülönítve mentsd el. Mindkettő szükséges.','Den Wiederherstellungsschlüssel getrennt von der Datei sichern. Beides ist erforderlich.'))
+ }
+ async function recover(el){
+  const file=el.querySelector('#v-file').files[0],pass=el.querySelector('#v-pass').value.trim();
+  if(!file||file.size>512||!/^[a-f0-9]{64}$/.test(pass))throw Error('recovery');
+  const raw=await file.text();if(!raw.startsWith('VALORA1.'))throw Error('recovery');
+  const bytes=Uint8Array.from(atob(raw.slice(8)),c=>c.charCodeAt(0));
+  const secret=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(0,12),additionalData:enc.encode('VALORA-RECOVERY-1')},await cryptKey(pass),bytes.slice(12)));
+  if(!/^[a-f0-9]{64}$/.test(secret))throw Error('recovery');
+  const input=el.querySelector('#v-key');input.value=secret;input.type='password';
+  el.querySelector('#v-pass').value='';input.focus();input.select();
+  notify(t('Original key restored. Save it and sign in.','A személyes kulcs visszaállt. Mentsd el és lépj be.','Schlüssel wiederhergestellt. Speichern und anmelden.'))
+ }
+ async function erase(el){
+  const secret=el.querySelector('#v-verify').value.trim();
+  if(secret!==a.secret||el.querySelector('#v-erase').value!=='ERASE')throw Error('401');
+  const m=JSON.parse(base()||'{"rev":0}'),s=raw();
+  if(ss()?.token!==a.token||s!==seen||(s&&m.hash!==await digest(s)))throw Error('409');
+  if(!confirm(t('Permanently delete this account, license, cloud backups and this local plan? Other devices and exports must be cleared separately.','Végleg törlöd a fiókot, licencet, felhőmentéseket és ezt a helyi tervet? Más eszközök és exportok külön törlendők.','Konto, Lizenz, Cloud-Kopien und lokalen Plan unwiderruflich löschen? Andere Geräte und Exporte separat löschen.')))return;
+  clearTimeout(timer);
+  const r=await api('account','DELETE',{proof:await digest('v2-login:'+secret),rev:m.rev,confirm:'ERASE'});
+  if(!r.deleted)throw Error('409');
+  halt=true;sessionStorage.removeItem(session);
+  for(const k of [key,meta,key+'.beforeImport'])localStorage.removeItem(k);
+  location.reload()
+ }
+ addEventListener('storage',e=>{if(a&&e.key===key&&e.newValue===null){halt=true;sessionStorage.removeItem(session);location.reload()}});
  function mount(){
   if(!['valora-cloud-test.sandoralattyani.workers.dev','localhost','127.0.0.1'].includes(location.hostname))return;
   const host=document.querySelector('#view .journey-intro,#view .experience-settings,#view #settings-status')?.closest('section,details')||document.querySelector('#view .experience-settings');
@@ -1887,11 +1931,20 @@ window.Vault=(()=>{
   const input=(id,label)=>'<label class="set-field">'+label+'<input autocomplete="off" spellcheck="false" type="password" maxlength="64" id="'+id+'"></label>';
   el.innerHTML='<summary>☁ VALORA Cloud · '+(a?a.id.slice(0,8):t('Test sign-in','Tesztbelépés','Testzugang'))+'</summary><p>'+t('Synthetic data only. Private browser only. Cloud plans are separate from local plans.','Csak mintaadatokkal, saját böngészőben. A felhős terv elkülönül a helyi tervtől.','Nur Testdaten im eigenen Browser. Cloud-Pläne sind von lokalen Plänen getrennt.')+'</p>'+
    (a?btn('sync',t('Check now','Ellenőrzés','Prüfen'))+btn('load',t('Load latest','Legfrissebb betöltése','Neueste laden'))+btn('backup',t('Restore previous','Előző visszaállítása','Vorherige wiederherstellen'))+btn('delete',t('Erase cloud copies','Felhőmentések törlése','Cloud-Kopien löschen'))+btn('logout',t('Sign out','Kijelentkezés','Abmelden')):
-   input('v-key',t('Private access key','Személyes belépési kulcs','Privater Zugangsschlüssel'))+btn('login',t('Sign in','Belépés','Anmelden'))+'<hr>'+input('v-code',t('One-time activation code','Egyszeri aktiválókód','Einmaliger Aktivierungscode'))+btn('generate',t('Generate new key','Új kulcs generálása','Neuen Schlüssel erstellen'))+'<p>'+t('Save the generated key in a password manager before activation. It cannot be recovered.','Aktiválás előtt mentsd el az új kulcsot jelszókezelőbe. Elvesztése esetén nem állítható helyre.','Schlüssel vor Aktivierung im Passwortmanager speichern. Keine Wiederherstellung möglich.')+'</p>'+btn('activate',t('Key saved • activate','Kulcs elmentve • aktiválás','Schlüssel gespeichert • aktivieren')))+'<p role="status" data-v-status></p>';
+   input('v-key',t('Private access key','Személyes belépési kulcs','Privater Zugangsschlüssel'))+btn('login',t('Sign in','Belépés','Anmelden'))+'<hr>'+input('v-code',t('One-time activation code','Egyszeri aktiválókód','Einmaliger Aktivierungscode'))+btn('generate',t('Generate new key','Új kulcs generálása','Neuen Schlüssel erstellen'))+'<p>'+t('Save the generated key in a password manager before activation. After sign-in save a recovery kit.','Aktiválás előtt mentsd el az új kulcsot jelszókezelőbe. Belépés után ments helyreállító készletet.','Schlüssel vor Aktivierung im Passwortmanager speichern. Nach Anmeldung Wiederherstellung sichern.')+'</p>'+btn('activate',t('Key saved • activate','Kulcs elmentve • aktiválás','Schlüssel gespeichert • aktivieren')))+'<p role="status" data-v-status></p>';
+  el.insertAdjacentHTML('beforeend',a?
+   '<hr>'+btn('rescue',t('Save recovery kit','Helyreállító készlet mentése','Wiederherstellung sichern'))+'<input id="v-rescue" hidden readonly autocomplete="off" aria-label="Recovery key"><details><summary>'+t('Delete account permanently','Fiók végleges törlése','Konto endgültig löschen')+'</summary>'+input('v-verify',t('Re-enter your personal key','Írd be újra a személyes kulcsodat','Persönlichen Schlüssel erneut eingeben'))+input('v-erase',t('Type ERASE','Írd be az ERASE szót','ERASE eingeben'))+btn('erase',t('Delete permanently','Végleges törlés','Endgültig löschen'))+'</details>':
+   '<details><summary>'+t('Recover access','Hozzáférés helyreállítása','Zugang wiederherstellen')+'</summary><input type="file" id="v-file" accept=".recovery">'+input('v-pass',t('Recovery key','Helyreállító kulcs','Wiederherstellungsschlüssel'))+btn('recover',t('Restore key','Kulcs visszaállítása','Schlüssel wiederherstellen'))+'</details>');
   host.after(el);notify(state);
   el.onclick=async e=>{
    const id=e.target.dataset.v;if(!id||busy)return;
    const field=el.querySelector('#v-key');
+   if(['rescue','recover','erase'].includes(id)){
+    busy=true;
+    try{if(id==='rescue')await recoveryFile();else if(id==='recover')await recover(el);else await erase(el)}
+    catch(e){if(id==='recover')notify(t('Check the recovery file and key.','Ellenőrizd a helyreállító fájlt és kulcsot.','Datei und Schlüssel prüfen.'));else fail(e)}
+    finally{busy=false;if(again&&!halt){again=false;setTimeout(sync,500)}}return
+   }
    if(id==='generate'){field.type='text';field.value=random();field.select();return}
    if(['load','backup','delete','logout'].includes(id)&&!confirm(t('Export first. Loading replaces this plan. Restore also updates the cloud. Deletion removes both cloud copies. Sign-out leaves local files. Continue?','Előbb exportálj! A betöltés lecseréli a tervet. A visszaállítás a felhőt is frissíti. A törlés mindkét felhőmentést eltávolítja. Kilépéskor a helyi fájlok megmaradnak. Folytatod?','Zuerst exportieren. Laden ersetzt den Plan. Wiederherstellen aktualisiert die Cloud. Löschen entfernt beide Cloud-Kopien. Lokale Dateien bleiben nach Abmeldung erhalten. Weiter?')))return;
    if(a&&id!=='logout')return sync(id);
