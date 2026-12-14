@@ -1,13 +1,13 @@
 {
   "id": "./",
-  "name": "VALORA — Personal Wealth Management",
+  "name": "VALORA \u2014 Personal Wealth Management",
   "short_name": "VALORA",
-  "description": "Plan, spend, save and grow — all in one place.",
+  "description": "Plan, spend, save and grow \u2014 all in one place.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#ffffff",
+  "background_color": "#f7f5ef",
+  "theme_color": "#003d29",
   "lang": "en",
   "icons": [
     {
@@ -27,6 +27,20 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Add expense",
+      "url": "./?action=expense",
+      "icons": [
+        {
+          "src": "./icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png",
+          "purpose": "any"
+        }
+      ]
     }
   ]
 }
