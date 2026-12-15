@@ -1787,7 +1787,67 @@ function improveOverview(view,mode,month){
 <style>
 #valora-global-expense{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(22px,env(safe-area-inset-bottom));width:50px;height:50px;padding:0;border-radius:50%;font-size:30px;line-height:1;background:#78a7ff;color:#17181c;border:1px solid #748198;z-index:40;box-shadow:0 3px 12px #0002;display:grid;place-items:center}#valora-global-expense:focus-visible{outline:2px solid currentColor;outline-offset:3px}@media(max-width:850px){#valora-global-expense{bottom:calc(84px + env(safe-area-inset-bottom))}}
 </style>
-<style> .experience-benefit{font-size:11px;font-weight:600;line-height:1.45;color:var(--gold,#78a7ff);overflow-wrap:anywhere}.vm-reference{margin:12px 0;border:1px solid #b59b6070!important;border-radius:13px;overflow-wrap:anywhere;min-width:0}.vm-reference summary{cursor:pointer;list-style:none;display:grid;gap:4px;padding-right:24px;position:relative;min-height:44px}.vm-reference summary::-webkit-details-marker{display:none}.vm-reference summary:after{content:'+';position:absolute;right:2px;top:10px;font-size:20px;color:var(--gold,#78a7ff)}.vm-reference[open] summary:after{content:'−'}.vm-reference-label{letter-spacing:.13em;font-size:10px;font-weight:700;color:var(--gold,#78a7ff)}.vm-reference summary strong{font-size:17px}.vm-reference summary small{font-size:12px;opacity:.8}.vm-reference-body section{padding:12px 0;border-top:1px solid #8884}.vm-reference-body h3{margin:0 0 6px;font-size:15px}.vm-reference-body p{margin:0;line-height:1.6;font-size:13px}.vm-reference-body{margin-top:12px}.vm-reference-note{border-left:3px solid #748198;padding:8px 10px;opacity:.9}</style></head>
+<style> .experience-benefit{font-size:11px;font-weight:600;line-height:1.45;color:var(--gold,#78a7ff);overflow-wrap:anywhere}.vm-reference{margin:12px 0;border:1px solid #b59b6070!important;border-radius:13px;overflow-wrap:anywhere;min-width:0}.vm-reference summary{cursor:pointer;list-style:none;display:grid;gap:4px;padding-right:24px;position:relative;min-height:44px}.vm-reference summary::-webkit-details-marker{display:none}.vm-reference summary:after{content:'+';position:absolute;right:2px;top:10px;font-size:20px;color:var(--gold,#78a7ff)}.vm-reference[open] summary:after{content:'−'}.vm-reference-label{letter-spacing:.13em;font-size:10px;font-weight:700;color:var(--gold,#78a7ff)}.vm-reference summary strong{font-size:17px}.vm-reference summary small{font-size:12px;opacity:.8}.vm-reference-body section{padding:12px 0;border-top:1px solid #8884}.vm-reference-body h3{margin:0 0 6px;font-size:15px}.vm-reference-body p{margin:0;line-height:1.6;font-size:13px}.vm-reference-body{margin-top:12px}.vm-reference-note{border-left:3px solid #748198;padding:8px 10px;opacity:.9}</style><style id="valora-overview-glass">
+/* Overview only. Keep the colour plate centred independently of grid size. */
+@media screen and (forced-colors:none) and (not (prefers-reduced-transparency:reduce)) {
+html[data-theme=light] {--ov-surface:#fafafa}
+html[data-theme=dark] {--ov-surface:#17191d}
+html[data-theme]:has(#view .ov2),
+html[data-theme] body:has(#view .ov2),
+html[data-theme] body:has(#view .ov2) :is(.app,.main,.sidebar,main,#view,.ov2,.ov2-grid) {background:var(--ov-surface)!important}
+html[data-theme] body:has(#view .ov2)::before,
+html[data-theme] body:has(#view .ov2)::after {content:none!important}
+html[data-theme=light] body:has(#view .ov2) .sidebar button.nav-button {
+ background:#ffffff7a!important;border:1px solid #ffffffde!important;
+ box-shadow:0 0 0 .6px #35536b1c,1px 5px 11px -4px #35527626,inset 0 1px 0 white!important;
+ filter:none!important;text-shadow:none!important
+}
+html[data-theme=light] body:has(#view .ov2) .sidebar button.nav-button.active {background:#e5f1fcaa!important;border-color:#aec6e95c!important}
+html[data-theme=light] body:has(#view .ov2) .sidebar button.nav-button::before,
+html[data-theme=light] body:has(#view .ov2) .sidebar button.nav-button::after {content:none!important}
+.ov2-card[data-ov2-widget] {--plate:transparent;--inner:transparent;--edge:#556a8c;--tone:#92b7ff;--strength:16%}
+.ov2-card:is([data-ov2-widget=income],[data-ov2-widget=mi]) {--plate:#dcebfa;--edge:#428fe0;--tone:#74baff;--inner:color-mix(in srgb,var(--plate) 75%,var(--edge));--strength:57%}
+.ov2-card:is([data-ov2-widget=expenses],[data-ov2-widget=me]) {--plate:#f8e1db;--edge:#e0684b;--tone:#ff967e;--inner:color-mix(in srgb,var(--plate) 75%,var(--edge));--strength:57%}
+.ov2-card:is([data-ov2-widget=planned],[data-ov2-widget=left]) {--plate:#e9e0f6;--edge:#905bd1;--tone:#bf9aff;--inner:color-mix(in srgb,var(--plate) 75%,var(--edge));--strength:57%}
+.ov2-card:is([data-ov2-widget=saved],[data-ov2-widget=ms]) {--plate:#d8f0e7;--edge:#22aa7b;--tone:#51d8ae;--inner:color-mix(in srgb,var(--plate) 75%,var(--edge));--strength:57%}
+.ov2-card:is([data-ov2-widget=goalrate],[data-ov2-widget=rate],[data-ov2-widget=mrate],[data-ov2-widget=flex]) {--plate:#f8edcf;--edge:#d3981d;--tone:#ffc453;--inner:color-mix(in srgb,var(--plate) 75%,var(--edge));--strength:57%}
+.ov2-card:is([data-ov2-widget=invest],[data-ov2-widget=mim],[data-ov2-widget=wealth]) {--plate:#d9eff3;--edge:#22a6c2;--tone:#52d4e4;--inner:color-mix(in srgb,var(--plate) 75%,var(--edge));--strength:57%}
+.ov2-card[data-ov2-widget=allocation] {--tone:#dfabea}
+.ov2-card[data-ov2-widget=snapshot] {--tone:#80d4c1}
+.ov2-card[data-ov2-widget=goals] {--tone:#ffbba5}
+html[data-theme] body #view .ov2 .ov2-grid section.ov2-card[data-ov2-widget] {
+ position:relative!important;isolation:isolate;
+ background:#ffffff0b!important;border:1px solid transparent!important;backdrop-filter:none!important;
+ box-shadow:0 2px 3px -2px #172f4620,3px 9px 16px -6px #34425e29,0 13px 28px -12px #334e6515,inset 0 0 5px #23395124!important
+}
+html[data-theme] body #view .ov2 .ov2-grid section.ov2-card[data-ov2-widget]::before,
+html[data-theme] body #view .ov2 .ov2-grid section.ov2-card[data-ov2-widget]::after {
+ content:''!important;position:absolute!important;pointer-events:none!important;display:block!important;
+ z-index:-1!important;opacity:1!important;filter:none!important;transform:none!important;border-radius:inherit!important
+}
+html[data-theme=light] body #view .ov2 .ov2-grid section.ov2-card[data-ov2-widget]::before {
+ inset:5px!important;background:var(--plate)!important;
+ box-shadow:inset 0 0 0 1px var(--inner),inset 0 2px 4px #ffffff42!important
+}
+html[data-theme=light] body #view .ov2 .ov2-grid section.ov2-card[data-ov2-widget]::after {
+ inset:-1px!important;padding:1.6px!important;
+ background:linear-gradient(145deg,white 10%,color-mix(in srgb,var(--edge) 66%,transparent) 36%,transparent 51%,white 69%,color-mix(in srgb,var(--edge) 74%,white) 86%,white)!important;
+ -webkit-mask:linear-gradient(white 0 0) content-box,linear-gradient(white 0 0);-webkit-mask-composite:xor;
+ mask:linear-gradient(white 0 0) content-box,linear-gradient(white 0 0);mask-composite:exclude
+}
+html[data-theme=dark] body #view .ov2 .ov2-grid section.ov2-card[data-ov2-widget] {
+ background:color-mix(in srgb,#161c28 52%,color-mix(in srgb,var(--tone) var(--strength),#17191d))!important;
+ border-color:#ffffff32!important;
+ box-shadow:inset 1px 1.5px 1.5px #ffffff5e,inset -1px -1px 2px #ffffff24,0 4px 8px #0002,0 12px 22px -8px #0006!important
+}
+html[data-theme=dark] body #view .ov2 .ov2-grid section.ov2-card[data-ov2-widget]::before {
+ inset:0!important;background:linear-gradient(125deg,#ffffff32 0%,#ffffff0d 36%,transparent 36.3%,transparent 83%,#ffffff15 100%)!important
+}
+html[data-theme=dark] body #view .ov2 .ov2-grid section.ov2-card[data-ov2-widget]::after {content:none!important}
+html[data-theme=dark] body #view .ov2 .ov2-grid .ov2-card[data-ov2-widget] .ov2-mark {color:var(--tone)!important}
+}
+</style>
+</head>
 <style>
 .core-section{margin:0 0 16px}.core-section h2,.core-wish h2{margin:0 0 10px}.core-section summary{cursor:pointer;font-weight:600}.core-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:16px 0}.core-wish{padding:0!important;overflow:hidden;min-width:0;margin:0!important}.core-photo{width:100%;height:160px;object-fit:cover;display:block}.core-placeholder{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,#202228,#505b6c);color:#c5ccd9;letter-spacing:2px}.core-placeholder span{font-size:44px;font-family:Georgia,serif}.core-wish-body{padding:16px;overflow-wrap:anywhere}.core-order{color:var(--gold);font-size:15px}.core-stat{font-family:var(--font);font-size:25px;font-weight:600;margin:8px 0}.core-actions,.core-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.core-actions .set-outline,.core-tabs .set-outline{margin:0;white-space:normal}.core-tabs{margin-bottom:20px}.core-tabs .core-selected{background:var(--gold);color:#202228;border-color:var(--gold)}.core-form{display:grid;gap:12px}.core-form .set-field{min-width:0}.core-form input,.core-form select{max-width:100%;min-width:0}.core-form [hidden]{display:none!important}.core-inline{display:flex;align-items:center;gap:8px}.core-inline input{width:auto}.core-payment{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;border-top:1px solid currentColor;padding:12px 0;overflow-wrap:anywhere}.core-payment small{display:block;opacity:.75;margin-top:4px}.core-payment .core-actions{margin:0}.core-payment .set-outline{padding:7px 10px}.core-calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}.core-day{min-height:60px;border:1px solid #8e9b8a55;border-radius:6px;padding:4px;display:flex;flex-direction:column;gap:4px;align-items:center;justify-content:center}.core-day.has-due{background:#c9a96e24;border-color:var(--gold)}.core-day small{font-size:10px;overflow-wrap:anywhere;max-width:100%}.core-insight{padding:12px 0;border-top:1px solid #9c9b8255}.core-insight p{margin:5px 0}.core-insight small{display:block;opacity:.8;margin-bottom:8px}.core-link{color:inherit;text-decoration:underline}.core-title{margin:22px 0 12px}.core-section .m-wealth-grid>div{min-width:0}.core-section .m-wealth-grid strong{overflow-wrap:anywhere}.core-section .m-wealth-grid span{white-space:normal}.core-section .m-balance-number{overflow-wrap:anywhere}.core-section .set-help{color:inherit;opacity:.8}.core-section .core-form .set-help{opacity:.8}.core-section .set-field input[type=file]{padding:7px}.core-wish .m-between h2{overflow-wrap:anywhere}.mobile-nav .nav-button[data-id=wishlist] span{font-size:9px}@media(max-width:600px){.core-grid{grid-template-columns:1fr}.core-photo{height:170px}.core-payment{grid-template-columns:minmax(0,1fr) auto}.core-payment>button,.core-payment>.core-actions{grid-column:1/-1;justify-self:start}.core-day{min-height:48px}.core-day small{font-size:8px}.core-tabs button{flex:1;padding:8px 4px;font-size:12px}.mobile-nav .nav-button span{font-size:9px!important;white-space:normal;line-height:1.05;overflow-wrap:anywhere}.core-wish-body{padding:13px}}
 </style><body><div class="shell"><aside class="sidebar"><button type="button" class="brand brand-home sidebar-logo" data-id="overview" aria-label="VALORA – Overview"><span class="sidebar-logo-frame"><img src="./icon-192.png" width="84" height="84" alt="" decoding="async"></span></button><nav id="nav" aria-label="Main menu"></nav><div class="side-bottom" data-i18n-ignore><p>Plan better.<br>Live better.<br>Build wealth with intention.</p></div></aside><main><header class="topbar"><button type="button" class="mobile-brand brand-home" data-id="overview" aria-label="VALORA – Overview"><div class="brand-icon"><span>V</span><small>VALORA</small></div><div><span class="wordmark">VALORA</span><div class="brand-caption">PERSONAL WEALTH MANAGEMENT</div></div></button><div class="top-eyebrow">PRIVATE FINANCE / 2027</div><div class="top-actions"><label class="select-wrap"><span>Data</span><select id="mode" aria-label="Data view"><option value="demo">Sample data</option><option value="empty">My finances</option></select></label><button class="gear-button" data-id="settings" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.05.05-1.86 1.86-.05-.05A1.7 1.7 0 0 0 16 18.4a1.7 1.7 0 0 0-1 1.55V20h-2.6v-.05a1.7 1.7 0 0 0-1-1.55 1.7 1.7 0 0 0-1.88.34l-.05.05-1.86-1.86.05-.05A1.7 1.7 0 0 0 8 15a1.7 1.7 0 0 0-1.55-1H6v-2.6h.45A1.7 1.7 0 0 0 8 10.4a1.7 1.7 0 0 0-.34-1.88l-.05-.05 1.86-1.86.05.05A1.7 1.7 0 0 0 11.4 7a1.7 1.7 0 0 0 1-1.55V5H15v.45A1.7 1.7 0 0 0 16 7a1.7 1.7 0 0 0 1.88-.34l.05-.05 1.86 1.86-.05.05a1.7 1.7 0 0 0-.34 1.88 1.7 1.7 0 0 0 1.55 1H21V14h-.05A1.7 1.7 0 0 0 19.4 15Z" transform="translate(-1.5 -.5)"/></svg></button></div></header><div id="view"></div><footer>VALORA <span>·</span> Plan better. Live better. Build wealth with intention. <span>·</span> V0.9.13-test</footer></main></div><nav id="mobile-nav" class="mobile-nav" aria-label="Mobile menu"></nav><script>
