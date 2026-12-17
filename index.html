@@ -2002,7 +2002,7 @@ window.Vault=(()=>{
  addEventListener('storage',e=>{if(a&&e.key===key&&e.newValue===null){halt=true;sessionStorage.removeItem(session);location.reload()}});
  function mount(){
   if(!['valora-v7-rc17.sandoralattyani.workers.dev','localhost','127.0.0.1'].includes(location.hostname))return;
-  const host=document.querySelector('#view .journey-intro,#view .experience-settings,#view #settings-status')?.closest('section,details')||document.querySelector('#view .experience-settings');
+  const host=document.querySelector('#view .journey-intro,#view .experience-settings,#view #settings-status')?.closest('section,details')||document.querySelector('#view .experience-settings,#view #settings-status')?.closest('.page-head,.experience-settings');
   if(!host||document.getElementById('v-cloud'))return;
   const el=document.createElement('details');el.id='v-cloud';el.className='m-card';el.dataset.i18nIgnore='';
   const btn=(id,label)=>'<button type="button" class="set-outline" data-v="'+id+'">'+label+'</button>';
