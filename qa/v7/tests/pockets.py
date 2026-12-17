@@ -31,7 +31,7 @@ def suggest(n):assert p.locator('[data-suggestion]').first.get_attribute('data-s
 pockets();print(p.locator('.pk-panel').inner_text()[:250]);suggest(30000)
 before=state()
 for _ in range(2):
- p.fill('.pk-panel input','10000');p.click('[data-confirm]');suggest(20000)
+ p.click('[data-row="0"]');p.fill('dialog.sp input','10000');p.click('[data-confirm]');suggest(20000)
  after=state()
  assert after['core'].pop('pocketMarks')=={'rent:2027-01-12':10000}
  assert before==after
@@ -58,7 +58,7 @@ p.reload()
 assert p.evaluate('!!navigator.serviceWorker.controller')
 p.context.set_offline(True)
 p.reload();pockets();suggest(20000)
-p.fill('.pk-panel input','15000');p.click('[data-confirm]');suggest(15000)
+p.click('[data-row="0"]');p.fill('dialog.sp input','15000');p.click('[data-confirm]');suggest(15000)
 p.context.set_offline(False);p.reload();pockets();suggest(15000)
 assert state()['core']['payments']==[]
 print('PASS service worker offline reload and online persistence')

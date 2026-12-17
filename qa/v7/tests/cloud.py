@@ -33,11 +33,11 @@ def login(first=False):
  with p.expect_navigation():p.click('[data-v=activate]' if first else '[data-v=login]')
  return p
 def save(p,n):
- assert p.evaluate("n=>ValoraSettings.coreCommit((s,c)=>{c.pocketMarks={[`rent:2027-01-12`]:n*10000}}).ok",n)
+ assert p.evaluate("n=>ValoraSettings.coreCommit((s,c)=>{c.split8={defs:[{id:'u_trip',name:'Trip',priority:2,icon:3,color:'#D7E9FF',rule:'fixed',value:100,target:100,due:'',archived:false}],months:{'2026-12':{u_trip:n}}};c.pocketMarks={[`rent:2027-01-12`]:n*10000}}).ok",n)
 def wait_rev(p,n):
  p.wait_for_function('n=>JSON.parse(localStorage.getItem(Vault.key+".base")||"{}").rev===n',arg=n)
 def check(p,n):
- p.wait_for_function('n=>window.ValoraSettings?.get().core?.pocketMarks?.[`rent:2027-01-12`]===n*10000',arg=n)
+ p.wait_for_function('n=>window.ValoraSettings?.get().core?.split8?.months?.["2026-12"]?.u_trip===n&&window.ValoraSettings?.get().core?.pocketMarks?.[`rent:2027-01-12`]===n*10000',arg=n)
 a=login(True);a.wait_for_function("document.querySelector('[data-v-status]')?.textContent.includes('Checked')")
 save(a,1);wait_rev(a,1)
 b=login();check(b,1)
