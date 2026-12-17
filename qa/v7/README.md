@@ -1,7 +1,7 @@
 # VALORA V7 • elkülönített kiadásjelölt • 2026-12-17
 
 Kizárólag kitalált adatokhoz. Az alap 8f68d8d1e0d3581a51339b4c56dfdf429c1292cb. A Banki zsebek V7 csomag SHA-256 lenyomata 5d832b4d6da5e3afbd55d30ff0a48944174f6c23546d989f12a469c47732ab97.
-A kliens SHA-256 lenyomata 6d815799f01d68cd5bb119dc47860480fedae5cd39f90725c25fe9971f9ee1a1.
+A kliens SHA-256 lenyomata 0429ac52a0607a4fcf0d12ee43a96dd097ae9bec64e66884b8dc19d6f5981cfc.
 
 A tesztkörnyezet a valora-v7-rc17 Worker és a valora-v7-rc17-db. A futó vásárlói Worker moduljait változtatás nélkül használja külön DB és AUTH_LIMIT kötéssel. A helyi minta CSP-jét, saját tárhelyburkolóját és fióktiltását kihagytuk. Az engedélyezett távoli cím csak a jelölté. A zsebjelölés a már titkosított terv része. A Felhő panel a Beállítások fejlécénél is elérhető. Az évterv másolása most a validált növekedési aránnyal számol. A korábban készült terveket nem javítja visszamenőleg.
 
@@ -19,8 +19,9 @@ A jelölt leállításához kizárólag a valora-v7-rc17 workers.dev hozzáfér�
 
 ## Smart Split és havi Cashflow
 
-A változás alapja 6c8e93a22251149c6fae1d0811a430e75b8f4dec. A közvetlenül előző RC17 Worker-verzió e7695b27-a3e4-4c0e-9138-3f7d512e3c11. Visszaállításkor csak a jelölt forgalmát kell visszaállítani erre a verzióra, az adatbázist nem szabad törölni.
+A változás alapja 6c8e93a22251149c6fae1d0811a430e75b8f4dec. A Smart Split bevezetése előtti RC17 Worker-verzió e7695b27-a3e4-4c0e-9138-3f7d512e3c11. Visszaállításkor csak a jelölt forgalmát kell visszaállítani erre a verzióra, az adatbázist nem szabad törölni.
 
 A core.pocketMarks a korábbi esedékességeket őrzi. Az opcionális core.split8.defs a saját zsebek rendezett listája, a core.split8.months havi összegeket tartalmaz. Az archiválás megőrzi a korábbi jelöléseket. A szabályok havi összegekre érvényesek, a százalék alapja a rögzített havi bevétel. A kisebb prioritási szám kerül előre, majd a korábbi határidő és a kézi sorrend dönt. A javaslatból részösszeg is jóváhagyható. Az elkülönítés nem költség. Dátum vagy nyitóegyenleg hiányában az áttekintő becslést jelez.
 
 A tests/split.py rögzített idővel vizsgálja a decemberi mintát. A helyi teszt során a részleges és ismételt foglalás, az archiválás, a mentés visszatöltése, a több bevétel, az évhatár, a késői és dátum nélküli fizetés, valamint a kétprofilos konfliktuskezelés átment. A szélességek 390, 768 és 1440 CSS-képpont, mindkét témában. Fizikai mobilkészülékes ellenőrzés nem történt.
+A célok regressziós próbája kizárja a már elért célt a javaslatból akkor is, ha maradt hozzá havi terv.

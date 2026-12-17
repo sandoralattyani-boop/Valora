@@ -85,3 +85,29 @@ assert p.evaluate("""()=>ValoraSettings.coreCommit((s,c)=>{c.timing.overrides={}
 p.reload();pockets();assert amounts()==[180000]
 assert not errors,errors
 print('PASS dated receipts, timeline, delayed and missing income')
+p.close()
+from pathlib import Path
+import json
+p=browser.new_page()
+p.set_default_timeout(4000)
+p.on('pageerror',lambda e: print('ERROR',str(e)[:150]))
+p.clock.set_fixed_time('2026-12-17T12:00:00Z')
+p.add_init_script("""localStorage.setItem('valora.preview.mode','empty');localStorage.setItem('valora.journey.v1',JSON.stringify({stage:'done'}));localStorage.setItem('valora.experience.v1','signature')""")
+p.goto(url)
+assert p.evaluate("""()=>{const S=ValoraSettings,y=S.get().years[2026],i=y.categories.find(c=>c.group==='income').id,f=y.categories.find(c=>c.group==='fixed').id;
+return S.setAmount(12,i,500000)&&S.setPlan(12,i,510000)&&S.createNextYear(2027)&&S.setPlan(1,i,150000)&&S.selectExistingYear(2026)&&S.coreCommit((s,c)=>{s.currency='HUF';c.timing={rules:{[i]:5},overrides:{},openings:{},receipts:[]};c.commitments.push({id:'rent',categoryId:f,name:'Rent',amount:180000,start:'2027-01-12',end:'',frequency:'once',wishId:'',schedule:[]})}).ok}""")
+assert p.evaluate('Object.values(ValoraSettings.get().years[2027].records[12].plan).includes(510000)')
+p.reload()
+def state():return p.evaluate('ValoraSettings.get()')
+def nav(k):p.locator('[data-id='+k+']:visible').first.click()
+print(p.evaluate("""()=>{const S=ValoraSettings,ids=S.get().years[2026].categories.filter(c=>['saving','investment'].includes(c.group)).map(c=>c.id);return ids.slice(0,2).map((id,n)=>[id,S.changeGoal({id:'goal'+n,name:'Sample'+n,categoryId:id,startYear:2026,opening:n*1000,target:1000,deadline:'2027-12-31',priority:'high'},null),S.setPlan(12,id,500)])}"""))
+nav('goals')
+print(p.locator('[data-achieved]').count(),p.locator('[data-filter]').count())
+for i in [1,0]:
+ p.click('[data-filter="'+str(i)+'"]')
+ print(p.locator('[data-achieved]:visible').all_text_contents()[0][:60])
+nav('monthly');p.click('[data-pockets]');print(p.inner_text('.pk-panel')[-410:])
+assert p.locator('[data-row]').count()==2
+assert 'Sample1' not in p.inner_text('.pk-panel')
+assert 'Sample0' in p.inner_text('.pk-panel')
+print('PASS completed goal excluded despite remaining plan')

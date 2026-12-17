@@ -3903,7 +3903,7 @@ ${tr('cashWarning')}`))return;undoRecord=previous;const ok=applyBulk(mode,update
  const pad=n=>String(n).padStart(2,'0');
  function model(d,m){
   const today=new Date(), date=[today.getFullYear(),pad(today.getMonth()+1),pad(today.getDate())].join('-');
-  const state=ValoraSettings.get(),core=ValoraCore.get(d.mode),marks=state.core?.pocketMarks||{},cash=ValoraCommercial.cashModel(d,m);
+  const state=ValoraSettings.get(),core=ValoraCore.get(d.mode),marks=(d.mode==='empty'&&state.core?.pocketMarks)||{},cash=ValoraCommercial.cashModel(d,m);
   const month=d.year+'-'+pad(m),open=d.mode==='empty'&&month===date.slice(0,7)&&!ValoraReflection.month(d,m).valid;
   const bills=[],pays=[];
   for(let offset=0;offset<=1;offset++){
@@ -3911,7 +3911,7 @@ ${tr('cashWarning')}`))return;undoRecord=previous;const ok=applyBulk(mode,update
    for(const b of ValoraCore.occurrences(core,y,n))if(!b.paid)bills.push(b);
    if(y===d.year)for(const i of ValoraTiming.incomes(d,n)){
     for(const p of i.payments||[{date:i.date,amount:i.remaining}])if(p.date&&p.date>date&&p.amount>0)pays.push(p);
-   }else{
+   }else if(d.mode==='empty'){
     const record=state.years[y]?.records?.[n],timing=core.timing;
     for(const c of state.years[y]?.categories||[]){if(c.group!=='income')continue;
      const k=y+'-'+pad(n),day=timing?.overrides?.[k]?.[c.id]??timing?.rules?.[c.id],amount=(record?.plan?.[c.id]||0)-(record?.entries?.[c.id]||0);
@@ -3931,12 +3931,12 @@ ${tr('cashWarning')}`))return;undoRecord=previous;const ok=applyBulk(mode,update
   const outstanding=new Set(bills.map(b=>b.commitment.id+':'+b.due));
   let reserved=0;for(const [key,v] of Object.entries(marks))if(outstanding.has(key))reserved+=v;
     const unit=['HUF','JPY'].includes(d.currency)?1:100,floor=n=>Math.max(0,Math.floor(n*unit+1e-6)/unit),ceil=n=>Math.max(0,Math.ceil(n*unit-1e-6)/unit);
-  const defs=state.core?.split8?.defs||[],saved=state.core?.split8?.months[month]||{};
+  const split=d.mode==='empty'?state.core?.split8:null,defs=split?.defs||[],saved=split?.months[month]||{};
   const custom=Object.values(saved).reduce((a,b)=>a+b,0);
   // Bills with dates are handled below. Protect only the remaining essential budget here.
   const due=cash.remainingByCat.reduce((a,b)=>a+b.due,0),extra=ceil(cash.bills-due);
-  const timing=ValoraTiming.get(),inc=ValoraTiming.incomes(d,m);
-  const cf=state.core?.cashFlow,validCF=cf&&(!cf.currency||cf.currency===d.currency);
+  const timing=d.mode==='empty'?ValoraTiming.get():{openings:{}},inc=ValoraTiming.incomes(d,m);
+  const cf=d.mode==='empty'&&state.core?.cashFlow,validCF=cf&&(!cf.currency||cf.currency===d.currency);
   const op=[timing.openings[month],validCF&&cf.opening].filter(o=>o&&o.date.startsWith(month)&&(!o.currency||o.currency===d.currency)).sort((a,b)=>a.date.localeCompare(b.date)).at(-1);
   const extraCosts=validCF?cf.events.filter(e=>!e.category&&e.date.startsWith(month)&&!['in','debt-in','invest-in'].includes(e.kind)).reduce((a,e)=>a+e.amount,0):0;
   const cushion=validCF?Math.max(cf.floor,cash.buffer)+cf.protected:cash.buffer;
@@ -3961,9 +3961,10 @@ ${tr('cashWarning')}`))return;undoRecord=previous;const ok=applyBulk(mode,update
    free=floor(free-suggest);
    rows.push({key,label,amount,date,color,icon,held,gap,covered:0,suggest,custom:true,archived});
   };
-  const goals=[...(state.goals||[])].filter(g=>g.startYear<=d.year).sort((a,b)=>(priority[b.priority]??2)-(priority[a.priority]??2)||a.deadline.localeCompare(b.deadline));
+  const goals=[...(state.goals||[])].filter(g=>g.startYear<=d.year&&d.mode==='empty').sort((a,b)=>(priority[b.priority]??2)-(priority[a.priority]??2)||a.deadline.localeCompare(b.deadline));
   for(const g of goals){
-   const target=floor((plan[g.categoryId]||0)-(cash.r.entries[g.categoryId]||0));
+   const progress=ValoraInvest.goalActual(g,d,m,ValoraGoals.calc(g,state.years,d.year,m));
+   const target=floor(Math.min(progress.remaining,(plan[g.categoryId]||0)-(cash.r.entries[g.categoryId]||0)));
    if(target||saved['g_'+g.id])add('g_'+g.id,g.name,target,g.deadline,colors[3],3);
   }
   for(const p of [...defs].sort((a,b)=>a.priority-b.priority||(a.due||'9999').localeCompare(b.due||'9999'))){
@@ -4047,7 +4048,7 @@ ${tr('cashWarning')}`))return;undoRecord=previous;const ok=applyBulk(mode,update
  }
  function cashWidget(v,d,m){
   const host=v.querySelector('.ov2');if(!host?.querySelector('[data-ov2-view=month][aria-pressed=true]'))return;
-  const x=model(d,m),a=ValoraTiming.get(),month=x.month,op=x.op||{date:month+'-01',amount:0};
+  const x=model(d,m),a=d.mode==='empty'?ValoraTiming.get():{rules:{salary:10},overrides:{},receipts:[],openings:{}},month=x.month,op=x.op||{date:month+'-01',amount:0};
   const p=ValoraTiming.projection(d,m,{...a,openings:{...a.openings,[month]:op}});
   if(!p)return;
   const el=document.createElement('section');el.className='sp sp-flow';el.dataset.i18nIgnore='';
@@ -4132,9 +4133,9 @@ ${tr('cashWarning')}`))return;undoRecord=previous;const ok=applyBulk(mode,update
 
 })();</script>
 <style>#view.pk-active>:not(.page-head,.m-context,.v7nav,.pk-panel),[data-achieved][hidden]{display:none!important}
-#view :is(.v7nav,.core-tabs,.ap-annual-switch,.ov2-toggle){display:flex;flex-wrap:nowrap;overflow-x:auto;gap:12px;max-width:100%;padding:2px;background:none!important;border-radius:0!important;box-shadow:none!important;border:0!important}
-html[data-theme] #view :is(.v7nav,.core-tabs,.ap-annual-switch,.ov2-toggle) button{font:600 13px/1.5 system-ui;cursor:pointer;white-space:nowrap;flex:none;border:none!important;border-radius:0!important;background:none!important;box-shadow:none!important;color:inherit!important;padding:9px 3px!important}
-html[data-theme] #view :is(.v7nav,.core-tabs,.ap-annual-switch,.ov2-toggle) button:is([aria-current],[aria-pressed=true],[aria-selected=true]){border-bottom:3px solid #488bea!important}
+#view :is(.v7nav,.core-tabs,.annual-switch,.ov2-toggle){display:flex;flex-wrap:nowrap;overflow-x:auto;gap:12px;max-width:100%;padding:2px;background:none!important;border-radius:0!important;box-shadow:none!important;border:0!important}
+html[data-theme] #view :is(.v7nav,.core-tabs,.annual-switch,.ov2-toggle) button{font:600 13px/1.5 system-ui;cursor:pointer;white-space:nowrap;flex:none;border:none!important;border-radius:0!important;background:none!important;box-shadow:none!important;color:inherit!important;padding:9px 3px!important}
+html[data-theme] #view :is(.v7nav,.core-tabs,.annual-switch,.ov2-toggle) button:is([aria-current],[aria-pressed=true],[aria-selected=true]){border-bottom:3px solid #488bea!important}
 .sp{--sp-blue:#285cbe;--sp-mint:#007362;--ink:#172838;--base:#fff;--line:#142e5226;color:var(--ink)!important;font:500 14px/1.5 system-ui;min-width:0;overflow-wrap:anywhere;max-width:100%;margin:16px 0}
 [data-theme=dark] .sp{--ink:#f4f8ff;--base:#191f29;--line:#fff3;--sp-blue:#9bcaff;--sp-mint:#69dfc8}
 .sp *{box-sizing:border-box;color:inherit!important}
