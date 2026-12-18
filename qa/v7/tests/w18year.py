@@ -1,0 +1,32 @@
+from check import *
+from pathlib import Path
+import json
+p=browser.new_page()
+p.set_default_timeout(4000)
+p.on('pageerror',lambda e: print('ERROR',str(e)[:150]))
+p.clock.set_fixed_time('2026-12-17T12:00:00Z')
+p.add_init_script("""localStorage.setItem('valora.preview.mode','empty');localStorage.setItem('valora.journey.v1',JSON.stringify({stage:'done'}));localStorage.setItem('valora.experience.v1','signature')""")
+p.goto(url)
+assert p.evaluate("""()=>{const S=ValoraSettings,y=S.get().years[2026],i=y.categories.find(c=>c.group==='income').id,f=y.categories.find(c=>c.group==='fixed').id;
+return S.setAmount(12,i,500000)&&S.setPlan(12,i,510000)&&S.createNextYear(2027)&&S.setPlan(1,i,150000)&&S.selectExistingYear(2026)&&S.coreCommit((s,c)=>{s.currency='HUF';c.timing={rules:{[i]:5},overrides:{},openings:{},receipts:[]};c.commitments.push({id:'rent',categoryId:f,name:'Rent',amount:180000,start:'2027-01-12',end:'',frequency:'once',wishId:'',schedule:[]})}).ok}""")
+assert p.evaluate('Object.values(ValoraSettings.get().years[2027].records[12].plan).includes(510000)')
+p.reload()
+def state():return p.evaluate('ValoraSettings.get()')
+def nav(k):p.locator('[data-id='+k+']:visible').first.click()
+nav('monthly');p.click('[data-pockets]');p.click('[data-row="0"]')
+p.fill('dialog.sp input','10000');p.click('[data-confirm]')
+assert not state()['core']['payments']
+p.clock.set_fixed_time('2027-01-15T12:00:00Z')
+p.reload()
+p.click('[data-ov2-year]');p.locator('#vl-choices button').filter(has_text='2027').click()
+nav('monthly')
+if p.input_value('#monthly-month')!='1':p.select_option('#monthly-month','1')
+p.click('.v7nav [data-core=open-commitments]')
+p.click('[data-core=pay][data-key=rent]')
+p.click('[data-core-form=pay] button[type=submit]')
+p.reload()
+s=state()
+print('payments, Jan total, Dec expenses',len(s['core']['payments']),sum(x['amount'] for x in s['years']['2027']['records']['1']['expenses']),len(s['years']['2026']['records']['12'].get('expenses',[])))
+assert len(s['core']['payments'])==1 and [x['amount'] for x in s['years']['2027']['records']['1']['expenses']]==[180000] and not s['years']['2026']['records']['12'].get('expenses')
+nav('monthly');p.click('[data-pockets]');assert 'Rent' not in p.inner_text('.pk-panel')
+print('PASS cross-year payment once, reserve no expense')
