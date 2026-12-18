@@ -1,9 +1,9 @@
 # VALORA — Release status
-As of 2026-12-18, before this documentation commit.
-- Buyer branch: `test/v7-cloud-integration`; verified baseline `fc3b9ea37f2fa6485957d91a629580acec0e68b5` (W18 tests).
-- Client blob `179aff5e1359ec15246d4fc3ed70928baa603359` matches the W18 documented client revision. RC17 is the documented test baseline; live deployment not revalidated in this documentation pass.
-- **NO-GO** for real-data beta and public release pending private P0 remediation and independent regression. W18 documented results: 14 PASS, 2 FAIL, 2 NOT RUN; no tests rerun during this documentation pass.
-- Existing financial regression evidence retained; do not repeat already verified work except as needed after changes. Physical device and full localization checks remain open. Admin/licensing and buyer release gates are separate.
-- Approved animation source package exists; checksum verification passed, integration/UX testing not yet verified.
-- Next: highest-priority private P0 work package from W18, then independent regression and safe beta decision.
-- Full evidence: private VALORA project sources listed in APPROVED.md. Do not copy vulnerability details, test credentials or private deployment information to this public repository.
+As of 2026-12-18, end-of-work-package checkpoint.
+- Buyer branch: `test/v7-cloud-integration`; client change `0af5d0cb8ce4586e17425e75ed35b5e11faa77cc`, blob `0d23fd719c6f4510d70b3e67261b5447c3f18990`. Sample-view regression passed on local Chromium synthetic data.
+- RC17 live test baseline was read-only verified against the W18 reference. No deployment and no production data change.
+- **NO-GO** for real-data beta and public release. Remaining private P0 remediation is checkpointed, not committed/deployed; independent QA has not cleared the gate.
+- Local candidate regression: W18 annual/monthly, transfers, cross-year, pockets, split, export/import, offline shell, sync/conflict and recovery checks passed. Candidate evidence is not deployment evidence. Physical devices and full localization remain open.
+- Approved animation package integrity verified; not integrated in current RC. Defer until privacy gate permits.
+- Next: complete remaining P0, independently re-test; use only the private checkpoint and existing branch. No new visual work before approval.
+- Detailed evidence and checkpoint remain private in VALORA project materials; do not copy private findings into this public repo.
