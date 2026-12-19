@@ -3,10 +3,10 @@ Dates are targets, not authorization or proof. If blocked, carry the highest-pri
 | Dec | Work package / acceptance gate |
 |---|---|
 | 18 | Resolve W18 P0 items using private evidence; preserve offline data and recovery. |
-| 19 | Independent P0 regression; integrate exact approved animation only after safety checks; targeted evidence-based code cleanup if time remains (no blind deletion). |
-| 20 | Owner beta GO/NO-GO; physical Windows/iPhone synthetic checks, approved simplifications; real data only with safety evidence and explicit approval. |
-| 21 | Verify preventive cashflow and wallets; Goals/Wallets app preview and owner approval before any targeted visual change. |
-| 22 | Full UI audit, approval queue, HU/EN/DE, responsive UX and demo parity; visual quality per view, existing assets only. |
+| 19 | Continue private P0 remediation and independent QA; verify r3 sources and prepare new icons. Approved animation only after safety gate. |
+| 20 | Owner beta NO-GO until safety clearance; then approved animation and r3 shell/common brand components; physical Windows/iPhone synthetic checks. |
+| 21 | r3 visual migration preserving working structures; full annual table default, monthly planner, wallets, charts/widgets/categories and original glass. |
+| 22 | Goals/Wishlist and full visual/function QA, HU/EN/DE, responsive UX and demo parity. |
 | 23 | Separate Admin/licensing, safe order verification and support/privacy readiness. No live purchase without approval. |
 | 24 | Unified Etsy Launch Package, listing/shop preparation, actual screenshots/video and approved marketing; no paid or live action. |
 | 25 | Verify two separate order-to-activation flows and repeat regressions; freeze changes except blockers. |
@@ -16,3 +16,5 @@ Dates are targets, not authorization or proof. If blocked, carry the highest-pri
 After sprint: 29–31 December follow up on blockers or actual launch data only; weekly routines resume in January.
 - Dec 18 checkpoint: sample-view fixes committed and local regression passed; remaining private P0 candidate not merged or deployed. Dec 19 begins with that checkpoint, at-rest protection and independent regression, then approved animation only if gates allow. No parallel implementation.
 - Approved scope only. Defer nonessential Admin analytics, new product concepts, and additional campaigns. No paid services.
+
+- Dec 19: safety gate remains NO-GO; app-level completion and independent browser regressions still required. Approved visual work is deferred until gate clears; no duplicate app, production deployment or paid services.
