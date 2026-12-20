@@ -8,3 +8,5 @@ As of 2026-12-19, work-package checkpoint.
 - Next: finish P0 application integration and independent synthetic browser regressions; then approved visual work. Private evidence and checkpoint remain in project materials, not public GitHub.
 
 - Dec 19 continuation: owner beta target moved to Dec 22, same day as full Experience 01 r3 visual update, conditional on independent safety/financial/visual gates and owner approval. Targeted private validation progressed; application-level integration incomplete, full browser regression NOT RUN (environment unavailable); NO-GO remains. Approved brand integration deferred. No app-code commit, deployment or paid activation.
+
+- Dec 20: isolated local Chromium environment restored; prior release baseline financial browser checks reran successfully. Private remediation advanced and separate QA performed; full buyer application safety integration remains incomplete, **NO-GO**. No app-code commit or live deployment. Approved visual work remains deferred. Dec 22 owner beta is at risk and remains conditional.
